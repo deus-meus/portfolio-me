@@ -178,7 +178,7 @@ export const translations: Record<Language, Translations> = {
     locationText: "Denpasar, Bali • Open to On-site, Hybrid & Remote (Relocation OK)",
     noticePeriodText: "Notice Period: 1 Month / Immediate",
     emailDirectly: "Email Directly →",
-    backendPos: "Backend Developer Positions",
+    backendPos: "Backend Engineer Positions",
     navOverview: "Overview",
     navTechStack: "Tech Stack",
     navCaseStudies: "Case Studies",
@@ -191,26 +191,26 @@ export const translations: Record<Language, Translations> = {
     directContact: "Direct Contact",
 
     // Hero Section
-    roleBadge: "BACKEND DEVELOPER",
-    heroHeadline: "Engineering Reliable RESTful APIs & Scalable Backend Systems.",
-    heroBio: "Backend Developer experienced in building backend systems using NestJS and Node.js, including real-time systems (Socket.IO) and data management with PostgreSQL, MongoDB, and Redis. Familiar with observability infrastructure (Grafana, Loki) and object storage (MinIO). Seeking a Backend Developer role.",
+    roleBadge: "BACKEND ENGINEER",
+    heroHeadline: "Engineering Multi-Tenant Backends & Scalable Real-Time Systems.",
+    heroBio: "Backend Engineer experienced in building multi-tenant systems (Nonton+ V2), ISP management services (Netapps with MikroTik & FreeRADIUS), and high-concurrency booking applications using NestJS, Node.js, Bun, Go, and Laravel with PostgreSQL, MongoDB, Redis, and Socket.IO. Familiar with Docker, MinIO, Grafana, and Loki.",
     yearsExp: "2+ Years",
-    yearsExpSub: "Backend Dev",
+    yearsExpSub: "Backend Eng",
     coreFocusLabel: "Core Focus",
-    coreFocusVal: "REST APIs",
+    coreFocusVal: "REST & Sockets",
     databasesLabel: "Databases",
-    databasesVal: "Mongo & Redis",
-    databasesSub: "Document & Cache",
-    asyncFlowLabel: "Async Flow",
-    asyncFlowVal: "Queues & Workers",
-    asyncFlowSub: "Background Jobs",
+    databasesVal: "PG, Mongo, Redis",
+    databasesSub: "SQL, NoSQL & Cache",
+    asyncFlowLabel: "Real-Time",
+    asyncFlowVal: "Socket.IO & Go",
+    asyncFlowSub: "Telemetry & Webhooks",
 
     // Recruiter Quick Card
     recruiterCardTitle: "RECRUITER QUICK CARD",
     recruiterSnapshot: "Verified Candidate Snapshot",
     openToWork: "Open to Work",
     targetRoleLabel: "TARGET ROLE",
-    targetRoleVal: "Backend Developer",
+    targetRoleVal: "Backend Engineer",
     primaryStackLabel: "PRIMARY PRODUCTION STACK",
     productionGrade: "Production Grade",
     noticePeriodLabel: "NOTICE PERIOD",
@@ -223,30 +223,30 @@ export const translations: Record<Language, Translations> = {
     // Tech Stack Section
     techStackTag: "[01] TECH STACK & TECHNICAL EXPERTISE",
     techStackTitle: "Backend Architecture Specialization",
-    techStackDesc: "Production-tested frameworks, data stores, and queue architectures engineered under high-concurrency workloads.",
-    catLanguages: "Languages & Runtimes",
+    techStackDesc: "Languages, frameworks, data stores, and real-time architectures used in production systems and personal engineering projects.",
+    catLanguages: "Languages",
     catLanguagesBadge: "CORE SYNTAX",
-    catLanguagesDesc: "High-concurrency languages and efficient runtime engines.",
-    catFrameworks: "Frameworks & Protocols",
-    catFrameworksBadge: "FAST EXECUTION",
-    catFrameworksDesc: "High-throughput HTTP routers, RPC transports, and microservice foundations.",
-    catDatabases: "Databases & Storage",
-    catDatabasesBadge: "OLTP & MEMORY",
-    catDatabasesDesc: "ACID relational schemas, distributed in-memory caching, and hybrid stores.",
-    catQueues: "Messaging & Queues",
-    catQueuesBadge: "EVENT-DRIVEN",
-    catQueuesDesc: "Reliable asynchronous brokers providing at-least-once processing guarantees.",
-    catDevops: "DevOps & Infra",
-    catDevopsBadge: "CONTAINERIZATION",
-    catDevopsDesc: "Containerized microservices and automated GitOps CI/CD delivery pipelines.",
+    catLanguagesDesc: "Strongly typed, concurrent, and web backend languages.",
+    catFrameworks: "Frameworks & Backend",
+    catFrameworksBadge: "API & SERVICES",
+    catFrameworksDesc: "RESTful API frameworks, runtime engines, and MVC foundations.",
+    catDatabases: "Databases & Caching",
+    catDatabasesBadge: "SQL, NOSQL & CACHE",
+    catDatabasesDesc: "ACID relational transactions, document stores, ORM, and Redis caching.",
+    catQueues: "Real-Time & Architecture",
+    catQueuesBadge: "CONCURRENCY & EVENTS",
+    catQueuesDesc: "Multi-tenant isolation, persistent Socket.IO telemetry, and cryptographic webhooks.",
+    catDevops: "DevOps & Infrastructure",
+    catDevopsBadge: "DEPLOY & STORAGE",
+    catDevopsDesc: "Containerized workflows, object storage, ISP network automation, and Linux.",
     catObservability: "Observability & Testing",
-    catObservabilityBadge: "SRE & QUALITY",
-    catObservabilityDesc: "Structured telemetry, metric monitors, and automated AAA test suites.",
+    catObservabilityBadge: "LOGS & QUALITY",
+    catObservabilityDesc: "Centralized telemetry, log aggregation, and Go automated testing.",
 
     // Case Studies Section
     caseStudiesTag: "[02] PRODUCTION CASE STUDIES (STAR FORMAT)",
     caseStudiesTitle: "Production System Case Studies",
-    caseStudiesDesc: "Real-world backend projects demonstrating Clean Architecture, asynchronous queues, database optimization, and type-safe APIs.",
+    caseStudiesDesc: "Real-world backend projects demonstrating multi-tenant isolation, database optimization, real-time Socket.IO telemetry, and Go API architecture.",
     allProjects: "All Projects",
     filterBy: "Filter Stack:",
     colProblems: "01. Problems & Challenges",
@@ -327,7 +327,7 @@ export const translations: Record<Language, Translations> = {
     locationText: "Denpasar, Bali • Siap WFO (On-site), Hybrid & Remote (Siap Relokasi)",
     noticePeriodText: "Masa Notice: 1 Bulan / Langsung Siap",
     emailDirectly: "Kirim Email Langsung →",
-    backendPos: "Posisi Backend Developer",
+    backendPos: "Posisi Backend Engineer",
     navOverview: "Ringkasan",
     navTechStack: "Keahlian",
     navCaseStudies: "Studi Kasus",
@@ -340,26 +340,26 @@ export const translations: Record<Language, Translations> = {
     directContact: "Kontak Langsung",
 
     // Hero Section
-    roleBadge: "BACKEND DEVELOPER",
-    heroHeadline: "Mengembangkan RESTful API Handal & Arsitektur Backend Berskala Besar.",
-    heroBio: "Backend Developer berfokus pada pengembangan sistem berskala produksi menggunakan NestJS & Node.js, pemrosesan real-time (Socket.IO), serta manajemen data dengan PostgreSQL, MongoDB, dan Redis. Terbiasa mengelola infrastruktur observabilitas (Grafana, Loki) dan object storage (MinIO). Siap berkontribusi sebagai Backend Developer.",
+    roleBadge: "BACKEND ENGINEER",
+    heroHeadline: "Merancang Backend Multi-Tenant & Sistem Real-Time Berskala Produksi.",
+    heroBio: "Backend Engineer berpengalaman membangun sistem multi-tenant (Nonton+ V2), layanan manajemen ISP (Netapps dengan MikroTik & FreeRADIUS), serta aplikasi berkonkurensi tinggi menggunakan NestJS, Node.js, Bun, Go, dan Laravel dengan PostgreSQL, MongoDB, Redis, dan Socket.IO. Terbiasa dengan Docker, MinIO, Grafana, dan Loki.",
     yearsExp: "2+ Tahun",
-    yearsExpSub: "Backend Dev",
+    yearsExpSub: "Backend Eng",
     coreFocusLabel: "Fokus Utama",
-    coreFocusVal: "REST APIs",
+    coreFocusVal: "REST & Sockets",
     databasesLabel: "Basis Data",
-    databasesVal: "Mongo & Redis",
-    databasesSub: "Dokumen & Caching",
-    asyncFlowLabel: "Alur Asinkron",
-    asyncFlowVal: "Queue & Worker",
-    asyncFlowSub: "Background Job",
+    databasesVal: "PG, Mongo, Redis",
+    databasesSub: "SQL, NoSQL & Cache",
+    asyncFlowLabel: "Real-Time",
+    asyncFlowVal: "Socket.IO & Go",
+    asyncFlowSub: "Telemetri & Webhook",
 
     // Recruiter Quick Card
     recruiterCardTitle: "RINGKASAN REKRUTER",
     recruiterSnapshot: "Profil Ringkas Kandidat Terverifikasi",
     openToWork: "Siap Bekerja",
     targetRoleLabel: "POSISI INCARAN",
-    targetRoleVal: "Backend Developer",
+    targetRoleVal: "Backend Engineer",
     primaryStackLabel: "TECH STACK UTAMA PRODUKSI",
     productionGrade: "Standar Produksi",
     noticePeriodLabel: "MASA NOTICE",
@@ -372,30 +372,30 @@ export const translations: Record<Language, Translations> = {
     // Tech Stack Section
     techStackTag: "[01] TECH STACK & KEAHLIAN TEKNIS",
     techStackTitle: "Spesialisasi Arsitektur Backend",
-    techStackDesc: "Framework, penyimpan data, dan antrean pesan teruji di lingkungan produksi dengan konkurensi tinggi.",
-    catLanguages: "Bahasa Pemrograman & Runtime",
+    techStackDesc: "Bahasa pemrograman, framework, basis data, dan arsitektur real-time yang digunakan di sistem produksi maupun proyek pribadi.",
+    catLanguages: "Bahasa Pemrograman",
     catLanguagesBadge: "SINTAKS UTAMA",
-    catLanguagesDesc: "Bahasa berkonkurensi tinggi dan mesin runtime yang efisien.",
-    catFrameworks: "Framework & Protokol",
-    catFrameworksBadge: "EKSEKUSI CEPAT",
-    catFrameworksDesc: "Router HTTP throughput tinggi, transport RPC, dan fondasi mikroservis.",
-    catDatabases: "Basis Data & Penyimpanan",
-    catDatabasesBadge: "OLTP & MEMORI",
-    catDatabasesDesc: "Skema relasional ACID, caching terdistribusi dalam memori, dan penyimpan hibrida.",
-    catQueues: "Antrean Pesan & Messaging",
-    catQueuesBadge: "EVENT-DRIVEN",
-    catQueuesDesc: "Broker asinkron handal dengan jaminan pemrosesan at-least-once.",
+    catLanguagesDesc: "Bahasa backend berkonkurensi tinggi dan pengembangan web.",
+    catFrameworks: "Framework & Backend",
+    catFrameworksBadge: "API & LAYANAN",
+    catFrameworksDesc: "Framework RESTful API, runtime modern, dan fondasi MVC.",
+    catDatabases: "Basis Data & Caching",
+    catDatabasesBadge: "SQL, NOSQL & CACHE",
+    catDatabasesDesc: "Transaksi relasional ACID, dokumen NoSQL, ORM, dan Redis caching.",
+    catQueues: "Real-Time & Arsitektur",
+    catQueuesBadge: "KONKURENSI & EVENT",
+    catQueuesDesc: "Isolasi multi-tenant, telemetri Socket.IO persisten, dan webhook kriptografi.",
     catDevops: "DevOps & Infrastruktur",
-    catDevopsBadge: "KONTAINERISASI",
-    catDevopsDesc: "Mikroservis terkontainerisasi dan alur otomatisasi pengiriman GitOps CI/CD.",
+    catDevopsBadge: "DEPLOY & STORAGE",
+    catDevopsDesc: "Kontainerisasi, object storage, otomatisasi jaringan ISP, dan Linux.",
     catObservability: "Observabilitas & Pengujian",
-    catObservabilityBadge: "SRE & KUALITAS",
-    catObservabilityDesc: "Telemetri terstruktur, pemantau metrik, dan pengujian otomatis berstandar AAA.",
+    catObservabilityBadge: "LOG & KUALITAS",
+    catObservabilityDesc: "Telemetri terpusat, pemantauan log, dan pengujian otomatis Go.",
 
     // Case Studies Section
     caseStudiesTag: "[02] STUDI KASUS PRODUKSI (FORMAT STAR)",
     caseStudiesTitle: "Studi Kasus Sistem Produksi",
-    caseStudiesDesc: "Proyek nyata backend yang menerapkan Clean Architecture, antrean asinkron, optimasi basis data, dan API berjenis data ketat.",
+    caseStudiesDesc: "Proyek nyata backend yang menerapkan isolasi multi-tenant, optimasi kueri basis data, telemetri Socket.IO real-time, dan arsitektur API Go.",
     allProjects: "Semua Proyek",
     filterBy: "Filter Stack:",
     colProblems: "01. Masalah & Tantangan",
@@ -406,100 +406,61 @@ export const translations: Record<Language, Translations> = {
     liveDemoApp: "Lihat Web App (Live)",
 
     caseStudyOverrides: {
+      "nontonplus-v2-backend": {
+        title: "Platform IPTV Perhotelan Multi-Tenant & Telemetri Real-Time (Nonton+ V2)",
+        domain_category: "STREAMING PERHOTELAN & TELEMETRI",
+        badge_label: "PRODUKSI AKTIF",
+        problems_challenges: [
+          "Melayani banyak properti hotel dengan isolasi basis data antar-tenant yang aman untuk katalog, interaksi tamu, dan log pemutaran.",
+          "Menjaga latensi pembacaan basis data tetap rendah dan kestabilan koneksi persisten Socket.IO untuk kebutuhan telemetri pada 1.000+ unit TV/display kamar hotel."
+        ],
+        architecture_solution: [
+          "Merancang dan membangun arsitektur backend multi-tenant dari awal menggunakan NestJS dan MongoDB dengan isolasi basis data yang aman antar-properti hotel.",
+          "Menerapkan Redis caching dan connection pooling, komunikasi dua arah Socket.IO, object storage MinIO, serta observabilitas Grafana dan Loki."
+        ],
+        metrics: [
+          { label: "Performa Kueri p99", value: "<20ms Latensi", delta: "Beban baca DB turun ~45%" },
+          { label: "Perangkat Real-Time", value: "1.000+ Unit TV", delta: "Koneksi persisten Socket.IO" },
+          { label: "Core Multi-Tenant", value: "NestJS + MongoDB", delta: "Isolasi aman antar-hotel" },
+          { label: "Storage & Log", value: "MinIO, Grafana, Loki", delta: "Aset media & pemantauan log" }
+        ]
+      },
       "padelhive": {
-        title: "Platform Booking Padel & Engine Reservasi Real-Time Berkinerja Tinggi",
+        title: "Platform Booking Lapangan Olahraga & Payment Engine Berkonkurensi Tinggi",
         domain_category: "E-COMMERCE & RESERVASI REAL-TIME",
         badge_label: "BUN & ELYSIAJS MONOREPO",
         problems_challenges: [
-          "Mencegah race condition dan bentrok jadwal lapangan saat banyak pengguna melakukan booking di jam yang sama secara bersamaan.",
-          "Mengelola siklus lengkap pembayaran Midtrans (settlement, kedaluwarsa, refund) secara aman dengan sistem idempotensi dan verifikasi tanda tangan webhook."
+          "Mencegah race condition dan bentrok jadwal slot ketika banyak pengguna memesan jam lapangan yang sama secara bersamaan.",
+          "Menangani webhook payment gateway Midtrans secara aman dengan validasi signature HMAC-SHA512, idempotency, dan rekonsiliasi status pembayaran otomatis."
         ],
         architecture_solution: [
-          "Menerapkan validasi transaksi booking menggunakan Prisma dan PostgreSQL dengan penguncian jadwal ketat sebelum reservasi dibuat.",
-          "Membangun sistem ingest webhook Midtrans otomatis dengan verifikasi tanda tangan kriptografi dan rekonsiliasi status.",
-          "Memanfaatkan kecepatan runtime Bun dan tipe data ketat ElysiaJS (Eden Treaty) untuk performa eksekusi tanpa overhead."
+          "Membangun sistem reservasi berkonkurensi tinggi dengan isolasi transaksi ACID di PostgreSQL dan Prisma untuk mencegah bentrok jadwal slot.",
+          "Mengintegrasikan webhook Midtrans dengan verifikasi kriptografi HMAC-SHA512, penanganan idempotency, dan rekonsiliasi otomatis pada runtime Bun + ElysiaJS."
         ],
         metrics: [
-          { label: "Runtime Engine", value: "Bun 1.1+", delta: "Eksekusi Super Cepat" },
-          { label: "Arsitektur API", value: "ElysiaJS + Eden", delta: "Type-Safety End-to-End" },
-          { label: "Payment Gateway", value: "Integrasi Midtrans", delta: "Webhooks, Pembayaran & Refund" },
-          { label: "Keamanan Slot", value: "Isolasi ACID", delta: "Jaminan Bebas Double-Booking" }
+          { label: "Runtime & API", value: "Bun + ElysiaJS", delta: "Backend cepat & type-safe" },
+          { label: "Keamanan Slot", value: "Isolasi ACID", delta: "Bebas bentrok / race condition" },
+          { label: "Payment Security", value: "HMAC-SHA512", delta: "Validasi webhook Midtrans" },
+          { label: "Rekonsiliasi", value: "Idempotent Sync", delta: "Pelacakan status otomatis" }
         ]
       },
-      "hookbridge": {
-        title: "Gateway Webhook Berstandar Produksi & Pipeline Distributer Event",
-        domain_category: "INFRASTRUKTUR & INTEGRASI",
-        badge_label: "GATEWAY PRODUKSI",
+      "portfolio-engine": {
+        title: "Portfolio Engine & Go API Playground (HMAC-SHA256 & Rate Limiter)",
+        domain_category: "GO BACKEND & SIMULATOR KEAMANAN",
+        badge_label: "GO SINGLE-BINARY SERVER",
         problems_challenges: [
-          "Masalah head-of-line blocking pada antrean webhook legacy akibat endpoint pihak ketiga yang lambat dan menghabiskan thread pool worker.",
-          "Kebutuhan pengiriman at-least-once dengan verifikasi tanda tangan HMAC-SHA256 tanpa membuat klien bertrafik rendah kelaparan resource atau mengalami race condition."
+          "Membangun server single-binary dan portofolio berbasis Go (Golang) dengan clean architecture untuk menjaga latensi respons API pada tingkat sub-milidetik.",
+          "Menyediakan verifikasi webhook HMAC-SHA256 berkonsep zero-allocation sekaligus simulator pembatas laju kueri (rate-limiting) yang interaktif."
         ],
         architecture_solution: [
-          "Merancang konsumen worker menggunakan BullMQ dan Redis dengan skalabilitas konkurensi dinamis serta retry policy exponential backoff.",
-          "Menerapkan validasi tanda tangan HMAC per penyedia (Stripe, GitHub, Midtrans) dan rute otomatis Dead-Letter Queue (DLQ) untuk payload gagal."
+          "Mengembangkan server single-binary berbasis Go, router Chi, mode WAL SQLite, dan React frontend yang ter-embed dalam satu biner.",
+          "Mengimplementasikan verifikasi webhook HMAC-SHA256 berkonsep zero-allocation serta simulator rate-limiting menggunakan algoritma Token Bucket."
         ],
         metrics: [
-          { label: "Tanda Tangan Auth", value: "HMAC-SHA256", delta: "Stripe, GitHub, Midtrans" },
-          { label: "Antrean Pesan", value: "BullMQ + Redis", delta: "Isolasi Pool Worker" },
-          { label: "Toleransi Kegagalan", value: "DLQ & Retry", delta: "Exponential Backoff" },
-          { label: "Persistensi Data", value: "PostgreSQL", delta: "Pencatatan Transaksional" }
-        ]
-      },
-      "guardrail": {
-        title: "Layanan Rate Limiter Terdistribusi Berbasis Sliding Window",
-        domain_category: "KEAMANAN JARINGAN & KONTROL TRAFIK",
-        badge_label: "SISTEM TERDISTRIBUSI",
-        problems_challenges: [
-          "Lonjakan trafik mendadak saat campaign promo yang membebani basis data utama hingga kehabisan batas koneksi.",
-          "Rate limiter kaku (fixed-window) gagal mencegah lonjakan trafik 2x lipat pada batas pergantian jendela waktu."
-        ],
-        architecture_solution: [
-          "Menerapkan algoritma sliding window counter berkinerja tinggi menggunakan Redis Sorted Sets (ZSET) yang dieksekusi dalam skrip Lua atomik.",
-          "Menyediakan gRPC/HTTP check API ringan yang memungkinkan mikroservis internal memverifikasi batas rate limit dalam hitungan sub-milidetik."
-        ],
-        metrics: [
-          { label: "Algoritma", value: "Sliding Window", delta: "Score Timestamp Redis ZSET" },
-          { label: "Granularitas", value: "Multi-Key", delta: "IP, User ID, dan API Key" },
-          { label: "Eksekusi", value: "Dalam Memori", delta: "Latensi Sub-Milidetik" },
-          { label: "Kontrol Lonjakan", value: "Bebas Spike", delta: "Pembatasan Jendela Ketat" }
-        ]
-      },
-      "notihub-pulseboard": {
-        title: "Layanan Notifikasi Asinkron Multi-Saluran & Dashboard SSE Real-Time",
-        domain_category: "TELEMETRI REAL-TIME & STREAMING",
-        badge_label: "MESIN EVENT REAL-TIME",
-        problems_challenges: [
-          "Penyedia notifikasi eksternal yang lambat (Email SMTP, WhatsApp API) menghambat alur HTTP request pada transaksi utama.",
-          "Kurangnya visibilitas operasional real-time terhadap status pengiriman pesan di seluruh simpul worker asinkron."
-        ],
-        architecture_solution: [
-          "Membangun Notihub: pengirim notifikasi asinkron independen yang mendukung Email, WhatsApp, dan Web Push dengan template per saluran.",
-          "Membangun Pulseboard: dashboard pemantauan langsung yang mengonsumsi kanal Redis Pub/Sub dan menyiarkan perubahan status via Server-Sent Events (SSE)."
-        ],
-        metrics: [
-          { label: "Saluran", value: "Email & WhatsApp", delta: "Antrean BullMQ Terisolasi" },
-          { label: "Push Real-Time", value: "SSE & Pub/Sub", delta: "Broker Redis Pub/Sub" },
-          { label: "Engine Template", value: "Handlebars", delta: "Template Dinamis Per Saluran" },
-          { label: "Keandalan", value: "3x Auto Retry", delta: "Exponential Backoff saat Gagal" }
-        ]
-      },
-      "nontonplus-v2-backend": {
-        title: "Mikroservis IPTV & VOD Throughput Tinggi dengan MongoDB & Telemetri Real-Time",
-        domain_category: "STREAMING ENTERPRISE & TELEMETRI",
-        badge_label: "PRODUKSI AKTIF",
-        problems_challenges: [
-          "Mengelola status telemetri dan heartbeat di ribuan perangkat Smart TV dan Set-Top Box aktif secara bersamaan tanpa kebocoran koneksi (orphan connection leaks).",
-          "Log pemutaran video dengan volume penulisan tinggi serta data katalog IPTV hospitality multi-tenant yang membutuhkan skema dokumen fleksibel."
-        ],
-        architecture_solution: [
-          "Memigrasi server HTTP utama ke Fastify di NestJS dan mengimplementasikan WebSocket real-time terkluster dengan @socket.io/redis-adapter.",
-          "Merancang persistensi dokumen MongoDB dengan model Mongoose untuk layanan IPTV hospitality multi-tenant, pencatatan aktivitas tamu, dan telemetri pemutaran."
-        ],
-        metrics: [
-          { label: "Engine Server", value: "NestJS + Fastify", delta: "Adapter HTTP Overhead Rendah" },
-          { label: "Sockets Real-Time", value: "Redis Adapter", delta: "Heartbeat Perangkat Kluster" },
-          { label: "Basis Data Utama", value: "MongoDB Cluster", delta: "Playback & Katalog High-Write" },
-          { label: "Object Storage", value: "MinIO & Redis", delta: "Aset Media & Cache Sesi" }
+          { label: "Core Server", value: "Go + Chi Router", delta: "Single-binary Clean Architecture" },
+          { label: "Latensi API", value: "Sub-Milidetik", delta: "Konkurensi Go & SQLite WAL" },
+          { label: "Verifikasi Webhook", value: "HMAC-SHA256", delta: "Zero-allocation evaluator" },
+          { label: "Rate Limiter", value: "Token Bucket", delta: "Simulator pembatas laju kueri" }
         ]
       },
       "navidwirome": {
@@ -528,104 +489,104 @@ export const translations: Record<Language, Translations> = {
     // Experience Section
     expTag: "[03] RIWAYAT PEKERJAAN",
     expTitle: "Pengalaman Profesional",
-    expDesc: "Rekam jejak eksekusi teknis backend, modularisasi sistem, dan tanggung jawab arsitektur berskala produksi.",
+    expDesc: "Rekam jejak pengembangan backend produksi, integrasi real-time, optimasi basis data, dan layanan manajemen operasional.",
     coreFocusPrefix: "Fokus Utama: ",
     presentLabel: "Sekarang",
 
     expOverrides: {
       "saia-fulltime": {
-        role_title: "Programmer (Backend Developer)",
-        company_tagline: "Nonton+ V2 — IPTV Hospitality & Manajemen Multi-Tenant",
+        role_title: "Backend Engineer",
+        company_tagline: "Nonton+ V2 & Netapps — IPTV Perhotelan & Manajemen ISP",
         employment_type: "Full-time • On-site",
         location: "Denpasar, Bali",
-        core_focus: "Membangun backend Nonton+ V2 untuk sektor hospitality dari awal menggunakan NestJS, Node.js, dan MongoDB. Mengimplementasikan manajemen properti hotel multi-tenant, komunikasi real-time via Socket.IO, caching via Redis, penyimpanan objek dengan MinIO, dan observabilitas menggunakan Grafana dan Loki.",
+        core_focus: "Merancang dan membangun arsitektur backend multi-tenant Nonton+ V2 (NestJS, MongoDB), mengoptimasi kueri dengan Redis caching (<20ms p99, ~45% beban baca turun), mengelola telemetri Socket.IO pada 1.000+ unit TV kamar hotel, serta membangun layanan backend Netapps dengan integrasi MikroTik dan FreeRADIUS.",
         achievements: [
           {
             number: "01.",
-            title: "Backend IPTV Hospitality",
-            metric: "NestJS & Mongo",
-            description: "Membangun arsitektur backend dari awal menggunakan MongoDB untuk layanan IPTV multi-tenant dan telemetri pemutaran perangkat dengan volume penulisan tinggi."
+            title: "Backend Multi-Tenant Nonton+ V2",
+            metric: "NestJS & MongoDB",
+            description: "Merancang dan membangun arsitektur backend multi-tenant platform IPTV perhotelan dari awal menggunakan NestJS dan MongoDB, dengan isolasi basis data yang aman antar-properti hotel."
           },
           {
             number: "02.",
-            title: "Sockets Real-Time & Telemetri",
-            metric: "Socket Terkluster",
-            description: "Mengimplementasikan komunikasi real-time dan fitur interaksi tamu perhotelan menggunakan Socket.IO."
+            title: "Optimasi Kueri & Redis Cache",
+            metric: "<20ms p99 • ~45%",
+            description: "Mengoptimasi performa kueri basis data dengan menerapkan Redis caching dan connection pooling, memangkas p99 response time hingga <20ms dan menurunkan beban baca database sebesar ~45%."
           },
           {
             number: "03.",
-            title: "Sistem Hotel Multi-Tenant",
-            metric: "Core Multi-Tenant",
-            description: "Berkontribusi dalam tim mengembangkan sistem manajemen multi-tenant untuk properti hotel."
+            title: "Telemetri Real-Time Dua Arah",
+            metric: "1.000+ Unit TV",
+            description: "Mengembangkan sistem komunikasi data real-time dua arah berbasis Socket.IO, menjaga kestabilan koneksi persisten untuk kebutuhan telemetri pada 1.000+ unit TV/display kamar hotel."
           },
           {
             number: "04.",
-            title: "Observabilitas & Penyimpanan",
-            metric: "Grafana & MinIO",
-            description: "Menggunakan Redis untuk caching, MinIO untuk penyimpanan objek, serta observabilitas sistem dengan Grafana dan Loki."
+            title: "Layanan Backend Netapps (ISP)",
+            metric: "MikroTik & RADIUS",
+            description: "Membangun layanan backend pada produk Netapps (sistem manajemen operasional ISP), mengintegrasikan API MikroTik dan FreeRADIUS untuk otomatisasi akun pelanggan serta worker tagihan berkala dengan 429 retry backoff."
           }
         ]
       },
       "saia-intern": {
-        role_title: "Programmer Intern",
-        company_tagline: "Nonton+ V1 — IPTV Rumah Sakit & Sistem Perawatan Pasien",
+        role_title: "Backend Developer Intern",
+        company_tagline: "Nonton+ Hospital — Survei Pasien & Nurse-Call Real-Time",
         employment_type: "Magang",
         location: "Denpasar, Bali",
-        core_focus: "Mengembangkan backend untuk survei kepuasan pasien dan fitur panggilan perawat (nurse-call) real-time pada Nonton+ V1 (aplikasi IPTV rumah sakit) menggunakan Node.js, Express, MongoDB, dan Socket.IO.",
+        core_focus: "Mengembangkan REST API untuk modul survei pasien rawat inap dan sistem panggilan perawat darurat (nurse-call) secara real-time pada aplikasi Nonton+ Hospital menggunakan Node.js dan Socket.IO.",
         achievements: [
           {
             number: "01.",
-            title: "Sistem Nurse-Call Rumah Sakit",
-            metric: "Socket.IO Real-Time",
-            description: "Mengimplementasikan protokol komunikasi darurat nurse-call real-time antara kamar pasien dan pos perawat."
+            title: "API Survei & Nurse-Call Rumah Sakit",
+            metric: "Node.js & Socket.IO",
+            description: "Mengembangkan REST API untuk modul survei pasien rawat inap dan sistem panggilan perawat darurat (nurse-call) secara real-time pada aplikasi Nonton+ Hospital."
           },
           {
             number: "02.",
-            title: "Modul Survei Pasien",
-            metric: "Node.js & MongoDB",
-            description: "Mengembangkan endpoint REST API dan model data untuk survei kepuasan pasien rawat inap rumah sakit."
+            title: "Keandalan Socket & Payload Telemetri",
+            metric: "Uji Lintas Fungsi",
+            description: "Berkolaborasi dengan tim lintas fungsi untuk menguji keandalan transmisi socket dan parsing payload telemetri pada perangkat ruangan rumah sakit."
           }
         ]
       },
       "natusi": {
-        role_title: "Programmer Intern",
-        company_tagline: "Sistem Informasi Kesehatan & Rumah Sakit",
+        role_title: "Software Engineer Intern",
+        company_tagline: "RSUD Dr. Wahidin Sudiro Husodo — Sistem IGD Berbasis Web",
         employment_type: "Magang",
         location: "Mojokerto, Jawa Timur",
-        core_focus: "Mengembangkan menu pemberian obat dan cairan untuk website instalasi gawat darurat (IGD) RSUD Dr. Wahidin Sudiro Husodo.",
+        core_focus: "Mengembangkan modul pencatatan digital pemberian obat dan cairan pada sistem IGD berbasis web RSUD Dr. Wahidin Sudiro Husodo menggunakan Laravel dan MySQL, memangkas waktu dokumentasi manual hingga ~30%.",
         achievements: [
           {
             number: "01.",
-            title: "Portal IGD Rumah Sakit",
-            metric: "RSUD Dr. Wahidin",
-            description: "Mengembangkan modul administrasi obat dan cairan untuk instalasi gawat darurat rumah sakit."
+            title: "Modul Obat & Cairan IGD",
+            metric: "Laravel & MySQL",
+            description: "Mengembangkan modul pencatatan digital pemberian obat dan cairan pada sistem IGD berbasis web RSUD Dr. Wahidin Sudiro Husodo menggunakan Laravel dan MySQL."
           },
           {
             number: "02.",
-            title: "Alur Kerja Klinis",
-            metric: "Digitalisasi",
-            description: "Mengefisiensikan administrasi medis pasien dan pelacakan rekam medis untuk petugas rumah sakit."
+            title: "Efisiensi Alur Entri Klinis",
+            metric: "Hemat ~30% Waktu",
+            description: "Menyederhanakan alur entri data klinis bagi tenaga medis, memangkas waktu dokumentasi manual hingga ~30% dan mencegah kesalahan pencatatan data pasien."
           }
         ]
       },
       "anekapay": {
-        role_title: "Programmer Intern",
-        company_tagline: "Solusi Pembayaran & Fintech",
+        role_title: "Backend Developer Intern",
+        company_tagline: "Ekstraksi Katalog E-Commerce & Pipeline Pembayaran",
         employment_type: "Magang",
         location: "Kediri, Jawa Timur",
-        core_focus: "Membangun web scraper untuk API Shopee dan menampilkan nama produk beserta harga menggunakan Golang.",
+        core_focus: "Membangun web scraper konkuren menggunakan Go (Golang) untuk mengekstraksi data katalog produk, harga, dan informasi merchant dari platform e-commerce serta memproses pipeline JSON untuk integrasi sistem pembayaran.",
         achievements: [
           {
             number: "01.",
-            title: "Scraper API Shopee",
-            metric: "Scraper Golang",
-            description: "Membangun web scraper berefisiensi tinggi untuk mengekstrak katalog produk, harga, dan data merchant."
+            title: "Web Scraper Konkuren Go",
+            metric: "Go (Golang)",
+            description: "Membangun web scraper konkuren menggunakan Go (Golang) untuk mengekstraksi data katalog produk, harga, dan informasi merchant dari platform e-commerce."
           },
           {
             number: "02.",
-            title: "Pipeline Pemrosesan Data",
-            metric: "Go Konkuren",
-            description: "Memformat dan menampilkan data produk marketplace terstruktur untuk alur e-commerce menggunakan Golang."
+            title: "Pipeline Data JSON Transaksi",
+            metric: "JSON Pipeline",
+            description: "Menyusun dan memproses pipeline data mentah JSON hasil ekstraksi untuk integrasi alur sistem pembayaran dan transaksi."
           }
         ]
       }

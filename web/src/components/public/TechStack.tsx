@@ -17,7 +17,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catLanguagesBadge,
       icon: Code2,
       desc: t.catLanguagesDesc,
-      defaultSkills: ['Go (Golang)', 'TypeScript', 'Node.js', 'Bun', 'SQL (ANSI)'],
+      defaultSkills: ['Go (Golang)', 'TypeScript', 'JavaScript', 'PHP', 'SQL', 'HTML/CSS'],
     },
     {
       key: 'frameworks',
@@ -25,7 +25,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catFrameworksBadge,
       icon: Layers,
       desc: t.catFrameworksDesc,
-      defaultSkills: ['Go Chi', 'Fiber', 'NestJS', 'Fastify', 'Elysia', 'gRPC / Protobuf'],
+      defaultSkills: ['NestJS', 'Bun', 'Node.js', 'ElysiaJS', 'Express', 'Laravel', 'Go Chi', 'RESTful APIs'],
     },
     {
       key: 'databases',
@@ -33,7 +33,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catDatabasesBadge,
       icon: Database,
       desc: t.catDatabasesDesc,
-      defaultSkills: ['PostgreSQL', 'Redis Cluster', 'SQLite', 'MongoDB'],
+      defaultSkills: ['PostgreSQL', 'MongoDB', 'Redis', 'SQLite (WAL Mode)', 'Prisma ORM', 'MySQL'],
     },
     {
       key: 'queues',
@@ -41,7 +41,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catQueuesBadge,
       icon: ArrowLeftRight,
       desc: t.catQueuesDesc,
-      defaultSkills: ['BullMQ', 'Redis Streams & Pub/Sub', 'Apache Kafka', 'RabbitMQ'],
+      defaultSkills: ['Multi-Tenant Systems', 'WebSockets', 'Socket.IO', 'Midtrans Webhooks', 'HMAC-SHA256 / SHA512'],
     },
     {
       key: 'devops',
@@ -49,7 +49,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catDevopsBadge,
       icon: Cloud,
       desc: t.catDevopsDesc,
-      defaultSkills: ['Docker', 'Docker Compose', 'Kubernetes', 'GitHub Actions', 'Linux / Bash'],
+      defaultSkills: ['Docker', 'Git', 'MinIO', 'MikroTik & FreeRADIUS', 'Linux'],
     },
     {
       key: 'observability',
@@ -57,7 +57,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catObservabilityBadge,
       icon: Activity,
       desc: t.catObservabilityDesc,
-      defaultSkills: ['Prometheus', 'Grafana', 'Go Test (AAA)', 'Jest / Supertest'],
+      defaultSkills: ['Grafana', 'Loki', 'Go Test (AAA)'],
     },
   ];
 

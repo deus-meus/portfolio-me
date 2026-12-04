@@ -60,16 +60,16 @@ func TestSQLiteRepositories(t *testing.T) {
 		t.Errorf("expected at least 4 case studies, got %d", len(list))
 	}
 
-	// Verify Hookbridge case study data
-	hookbridge, err := csRepo.GetBySlug(ctx, "hookbridge")
+	// Verify PadelHive case study data
+	padelhive, err := csRepo.GetBySlug(ctx, "padelhive")
 	if err != nil {
-		t.Fatalf("failed to get hookbridge: %v", err)
+		t.Fatalf("failed to get padelhive: %v", err)
 	}
-	if len(hookbridge.ArchitectureFlow) != 5 {
-		t.Errorf("expected 5 flow items, got %d", len(hookbridge.ArchitectureFlow))
+	if len(padelhive.ArchitectureFlow) != 5 {
+		t.Errorf("expected 5 flow items, got %d", len(padelhive.ArchitectureFlow))
 	}
-	if len(hookbridge.Metrics) != 4 {
-		t.Errorf("expected 4 metrics, got %d", len(hookbridge.Metrics))
+	if len(padelhive.Metrics) != 4 {
+		t.Errorf("expected 4 metrics, got %d", len(padelhive.Metrics))
 	}
 
 	// 4. Test Skills Repo

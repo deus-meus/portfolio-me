@@ -39,7 +39,7 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
               <span className="text-emerald-500 font-bold">●</span> Clean Architecture
             </span>
             <span className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 text-xs font-mono bg-white text-brand-800 border border-brand-300 font-semibold shadow-2xs">
-              <Cpu className="w-3.5 h-3.5 text-accent shrink-0" /> Async Queues & Databases
+              <Cpu className="w-3.5 h-3.5 text-accent shrink-0" /> Real-Time & Databases
             </span>
           </div>
 
@@ -61,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
               <Download className="w-4 h-4 shrink-0" /> <span className="truncate">{lang === 'id' ? 'Unduh CV (PDF)' : 'Download CV'}</span>
             </a>
             <a
-              href={profile?.github_url || "https://github.com/deus-meus"}
+              href={profile?.github_url || "https://github.com/dwinarwastu"}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 sm:px-3.5 py-2.5 bg-white text-brand-800 border border-brand-300 text-xs font-semibold hover:bg-brand-50 hover:border-brand-400 transition-colors min-w-0"

@@ -20,6 +20,9 @@ func SeedData(db *sql.DB) error {
 		return fmt.Errorf("check profile count: %w", err)
 	}
 
+	cvHeadline := "Engineering Multi-Tenant Backends & Scalable Real-Time Systems"
+	cvBio := "Backend Engineer experienced in building multi-tenant systems (Nonton+ V2), ISP management services (Netapps with MikroTik & FreeRADIUS), and high-concurrency booking applications using NestJS, Node.js, Bun, Go, and Laravel with PostgreSQL, MongoDB, Redis, and Socket.IO. Familiar with Docker, MinIO, Grafana, and Loki."
+
 	if profileCount == 0 {
 		profileQuery := `
 			INSERT INTO portfolio_profile (
@@ -31,9 +34,9 @@ func SeedData(db *sql.DB) error {
 
 		_, err = db.ExecContext(ctx, profileQuery,
 			"Narwastu Dwi Nilan Bara' Allo",
-			"Backend Developer",
-			"Engineering Reliable RESTful APIs & Scalable Backend Systems",
-			"Backend Developer experienced in building backend systems using NestJS and Node.js, including real-time systems (Socket.IO) and data management with PostgreSQL, MongoDB, and Redis. Familiar with observability infrastructure (Grafana, Loki) and object storage (MinIO). Seeking a Backend Developer role.",
+			"Backend Engineer",
+			cvHeadline,
+			cvBio,
 			"dwinarwastu02@gmail.com",
 			"https://github.com/dwinarwastu",
 			"https://linkedin.com/in/dwinarwastu",
@@ -42,12 +45,20 @@ func SeedData(db *sql.DB) error {
 			"1 Month / Immediate",
 			"Denpasar, Bali • Open to On-site, Hybrid & Remote (Relocation OK)",
 			2,
-			"1,500+ RPS",
-			"99.9%",
-			"< 50ms",
+			"1,000+ TVs",
+			"~45% Less Reads",
+			"< 20ms",
 		)
 		if err != nil {
 			return fmt.Errorf("seed profile: %w", err)
+		}
+	} else {
+		_, err = db.ExecContext(ctx,
+			`UPDATE portfolio_profile SET role_title = ?, headline = ?, bio = ?, p99_latency = ? WHERE role_title = 'Backend Developer'`,
+			"Backend Engineer", cvHeadline, cvBio, "< 20ms",
+		)
+		if err != nil {
+			return fmt.Errorf("sync profile with CV: %w", err)
 		}
 	}
 
@@ -91,13 +102,19 @@ func SeedData(db *sql.DB) error {
 		return fmt.Errorf("check case studies count: %w", err)
 	}
 
-	var hasPostgresInNontonPlus bool
-	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM case_studies WHERE slug='nontonplus-v2-backend' AND (tech_stack LIKE '%PostgreSQL%' OR architecture_flow LIKE '%PostgreSQL%'))").Scan(&hasPostgresInNontonPlus)
+	var hasOldBoilerplate bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM case_studies WHERE slug IN ('hookbridge', 'guardrail', 'notihub-pulseboard'))").Scan(&hasOldBoilerplate)
+
+	var hasFastifyInNontonPlus bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM case_studies WHERE slug='nontonplus-v2-backend' AND (tech_stack LIKE '%Fastify%' OR architecture_flow LIKE '%Fastify%' OR tech_stack LIKE '%PostgreSQL%'))").Scan(&hasFastifyInNontonPlus)
 
 	var hasNavidwirome bool
 	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM case_studies WHERE slug='navidwirome')").Scan(&hasNavidwirome)
 
-	if csCount < 6 || !hasNavidwirome || hasPostgresInNontonPlus {
+	var hasPortfolioEngine bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM case_studies WHERE slug='portfolio-engine')").Scan(&hasPortfolioEngine)
+
+	if csCount == 0 || hasOldBoilerplate || hasFastifyInNontonPlus || !hasNavidwirome || !hasPortfolioEngine {
 		_, _ = db.ExecContext(ctx, "DELETE FROM case_studies")
 		csCount = 0
 	}
@@ -107,132 +124,102 @@ func SeedData(db *sql.DB) error {
 
 		caseStudies := []domain.CaseStudy{
 			{
-				Slug:           "hookbridge",
-				Title:          "Production-Grade Webhook Gateway & Event Fan-out Pipeline",
-				DomainCategory: "INFRASTRUCTURE & INTEGRATION",
-				BadgeLabel:     "PRODUCTION GATEWAY",
-				ArchitectureFlow: []string{
-					"Client HTTP Webhook",
-					"HMAC Signature Verifier",
-					"BullMQ Message Queue",
-					"Redis Worker Pool",
-					"PostgreSQL Idempotent Ledger",
-				},
-				ProblemsChallenges: []string{
-					"Head-of-line blocking in legacy webhook queues caused by slow third-party partner endpoints exhausting worker thread pools.",
-					"Mandatory at-least-once delivery with HMAC-SHA256 signature verification without starving low-traffic clients or incurring race conditions.",
-				},
-				ArchitectureSolution: []string{
-					"Architected worker consumers utilizing BullMQ and Redis with dynamic concurrency scaling and exponential backoff retry policies.",
-					"Enforced per-provider signature validation strategies (Stripe, GitHub, Midtrans) and automated dead-letter queue (DLQ) routing for unrecoverable payloads.",
-				},
-				Metrics: []domain.ImpactMetric{
-					{Label: "Signature Auth", Value: "HMAC-SHA256", Delta: "Stripe, GitHub, Midtrans"},
-					{Label: "Message Queue", Value: "BullMQ + Redis", Delta: "Isolated worker pools"},
-					{Label: "Fault Tolerance", Value: "DLQ & Retries", Delta: "Exponential backoff"},
-					{Label: "Persistence", Value: "PostgreSQL", Delta: "Transactional logging"},
-				},
-				TechStack:   []string{"NestJS", "BullMQ", "Redis", "PostgreSQL", "Docker", "TypeScript"},
-				GithubURL:   "https://github.com/dwinarwastu/hookbridge",
-				DocsURL:     "https://github.com/dwinarwastu/hookbridge#how-it-works",
-				IsPublished: true,
-				SortOrder:   4,
-			},
-			{
-				Slug:           "guardrail",
-				Title:          "Distributed Sliding Window Rate Limiter as a Service",
-				DomainCategory: "NETWORK SECURITY & TRAFFIC CONTROL",
-				BadgeLabel:     "DISTRIBUTED SYSTEMS",
-				ArchitectureFlow: []string{
-					"Incoming API Traffic",
-					"Guardrail Interceptor",
-					"Redis Sorted Set (ZSET)",
-					"Sliding Window Evaluator",
-					"Atomic Token Budgeter",
-				},
-				ProblemsChallenges: []string{
-					"Burst traffic surges during flash campaigns overwhelming downstream core databases, leading to connection exhaustion.",
-					"Standard fixed-window rate limiters failing to prevent 2x burst traffic across window boundaries.",
-				},
-				ArchitectureSolution: []string{
-					"Implemented high-performance sliding window counter algorithm using Redis Sorted Sets (ZSET) executed within atomic Lua scripts.",
-					"Exposed a lightweight gRPC/HTTP check API allowing internal microservices to verify rate budgets in sub-millisecond roundtrips.",
-				},
-				Metrics: []domain.ImpactMetric{
-					{Label: "Algorithm", Value: "Sliding Window", Delta: "Redis ZSET timestamp score"},
-					{Label: "Granularity", Value: "Multi-Key", Delta: "IP, User ID, and API Key"},
-					{Label: "Execution", Value: "In-Memory", Delta: "Sub-millisecond latency"},
-					{Label: "Traffic Smoothing", Value: "Zero Burst Spikes", Delta: "Strict window enforcement"},
-				},
-				TechStack:   []string{"NestJS", "Redis", "Lua", "PostgreSQL", "Docker", "TypeScript"},
-				GithubURL:   "https://github.com/dwinarwastu/guardrail",
-				DocsURL:     "https://github.com/dwinarwastu/guardrail#architecture",
-				IsPublished: true,
-				SortOrder:   5,
-			},
-			{
-				Slug:           "notihub-pulseboard",
-				Title:          "Multi-Channel Async Notification Service & Real-Time SSE Dashboard",
-				DomainCategory: "REAL-TIME TELEMETRY & STREAMING",
-				BadgeLabel:     "REAL-TIME EVENT ENGINE",
-				ArchitectureFlow: []string{
-					"Event Dispatcher",
-					"BullMQ Priority Queue",
-					"Multi-Channel Adapters",
-					"Redis Pub/Sub Stream",
-					"Server-Sent Events (SSE)",
-				},
-				ProblemsChallenges: []string{
-					"Slow external notification providers (Email SMTP, WhatsApp API) blocking HTTP request cycles for core transaction flows.",
-					"Lack of real-time operational visibility into message delivery states across asynchronous worker nodes.",
-				},
-				ArchitectureSolution: []string{
-					"Constructed Notihub: decoupled async notification dispatcher supporting Email, WhatsApp, and Web Push with per-channel templates.",
-					"Constructed Pulseboard: paired live monitoring dashboard consuming Redis Pub/Sub channels and broadcasting state changes via Server-Sent Events (SSE).",
-				},
-				Metrics: []domain.ImpactMetric{
-					{Label: "Channels", Value: "Email & WhatsApp", Delta: "Isolated BullMQ queues"},
-					{Label: "Real-Time Push", Value: "SSE & Pub/Sub", Delta: "Redis Pub/Sub broker"},
-					{Label: "Template Engine", Value: "Handlebars", Delta: "Per-channel dynamic templates"},
-					{Label: "Reliability", Value: "3x Auto Retry", Delta: "Exponential backoff on failure"},
-				},
-				TechStack:   []string{"NestJS", "Redis Pub/Sub", "BullMQ", "SSE", "PostgreSQL", "Docker"},
-				GithubURL:   "https://github.com/dwinarwastu/notihub",
-				DocsURL:     "https://github.com/dwinarwastu/pulseboard",
-				IsPublished: true,
-				SortOrder:   6,
-			},
-			{
 				Slug:           "nontonplus-v2-backend",
-				Title:          "High-Throughput IPTV & VOD Microservices with MongoDB & Real-Time Telemetry",
-				DomainCategory: "ENTERPRISE STREAMING & TELEMETRY",
+				Title:          "Multi-Tenant Hospitality IPTV Platform & Real-Time Telemetry (Nonton+ V2)",
+				DomainCategory: "HOSPITALITY STREAMING & TELEMETRY",
 				BadgeLabel:     "ACTIVE PRODUCTION",
 				ArchitectureFlow: []string{
-					"STB / Smart TV Clients",
-					"Fastify HTTP API Gateway",
-					"Socket.IO / Redis Adapter",
-					"MongoDB Cluster",
-					"MinIO Storage",
+					"1,000+ Hotel Room TVs",
+					"NestJS REST API",
+					"Socket.IO Real-Time",
+					"Redis Caching & Pooling",
+					"MongoDB Multi-Tenant & MinIO",
 				},
 				ProblemsChallenges: []string{
-					"Managing telemetry and heartbeat state across thousands of concurrent active Smart TV devices and Set-Top Boxes without orphan connection leaks.",
-					"High write-volume video playback logs and multi-tenant IPTV hospitality catalog data requiring flexible document schemas.",
+					"Serving multiple hotel properties with strict tenant-level data isolation across catalogs, guest interactions, and room playback logs.",
+					"Maintaining low-latency database reads and persistent bidirectional Socket.IO telemetry across 1,000+ concurrent hotel room displays.",
 				},
 				ArchitectureSolution: []string{
-					"Migrated core HTTP servers to Fastify on NestJS and implemented clustered real-time WebSockets with @socket.io/redis-adapter.",
-					"Designed MongoDB document persistence with Mongoose models for multi-tenant IPTV hospitality services, guest activity logging, and playback telemetry.",
+					"Architected the core multi-tenant backend from scratch using NestJS and MongoDB with strict tenant isolation between hotel properties.",
+					"Implemented Redis caching layers, connection pooling, Socket.IO bidirectional telemetry, MinIO object storage, and Grafana/Loki observability.",
 				},
 				Metrics: []domain.ImpactMetric{
-					{Label: "Server Engine", Value: "NestJS + Fastify", Delta: "Low-overhead HTTP adapter"},
-					{Label: "Real-Time Sockets", Value: "Redis Adapter", Delta: "Clustered device heartbeat"},
-					{Label: "Primary Database", Value: "MongoDB Cluster", Delta: "High-write playback & catalog"},
-					{Label: "Object Storage", Value: "MinIO & Redis", Delta: "Media assets & session cache"},
+					{Label: "Database p99", Value: "<20ms Latency", Delta: "~45% fewer DB reads (Redis)"},
+					{Label: "Real-Time Fleet", Value: "1,000+ TVs", Delta: "Persistent Socket.IO telemetry"},
+					{Label: "Multi-Tenant Core", Value: "NestJS + MongoDB", Delta: "Isolated hotel property data"},
+					{Label: "Storage & Logs", Value: "MinIO, Grafana, Loki", Delta: "Object assets & monitoring"},
 				},
-				TechStack:   []string{"NestJS", "Fastify", "MongoDB", "Mongoose", "Socket.IO", "Redis", "MinIO", "Grafana", "Loki"},
-				GithubURL:   "https://github.com/deus-meus",
-				DocsURL:     "https://github.com/deus-meus",
+				TechStack:   []string{"NestJS", "Node.js", "MongoDB", "Redis", "Socket.IO", "MinIO", "Grafana", "Loki"},
+				GithubURL:   "https://github.com/dwinarwastu",
+				DocsURL:     "https://github.com/dwinarwastu",
 				IsPublished: true,
 				SortOrder:   1,
+			},
+			{
+				Slug:           "padelhive",
+				Title:          "High-Concurrency Padel Court Booking Marketplace & Payment Engine",
+				DomainCategory: "COMMERCE & REAL-TIME SCHEDULING",
+				BadgeLabel:     "BUN & ELYSIAJS MONOREPO",
+				ArchitectureFlow: []string{
+					"SvelteKit Client",
+					"ElysiaJS HTTP API",
+					"Prisma ORM",
+					"PostgreSQL ACID Transactions",
+					"Midtrans HMAC-SHA512 Webhooks",
+				},
+				ProblemsChallenges: []string{
+					"Preventing race conditions and court slot collisions when multiple users attempt to book the same court time window simultaneously.",
+					"Handling the Midtrans payment lifecycle securely with idempotency, HMAC-SHA512 webhook verification, and automated settlement reconciliation.",
+				},
+				ArchitectureSolution: []string{
+					"Architected a high-concurrency sports court booking engine using PostgreSQL ACID transaction isolation and Prisma to lock slots against collisions.",
+					"Engineered Midtrans payment gateway webhook processing with cryptographic HMAC-SHA512 verification, idempotency, and automated settlement reconciliation.",
+				},
+				Metrics: []domain.ImpactMetric{
+					{Label: "Runtime & API", Value: "Bun + ElysiaJS", Delta: "Type-safe high-speed backend"},
+					{Label: "Slot Safety", Value: "ACID Isolation", Delta: "Zero double-booking collisions"},
+					{Label: "Payment Security", Value: "HMAC-SHA512", Delta: "Midtrans webhook verification"},
+					{Label: "Reconciliation", Value: "Idempotent Sync", Delta: "Automated settlement tracking"},
+				},
+				TechStack:   []string{"Bun", "ElysiaJS", "Prisma", "PostgreSQL", "Midtrans", "Docker"},
+				GithubURL:   "https://github.com/dwinarwastu/padelhive",
+				DocsURL:     "https://github.com/dwinarwastu/padelhive#readme",
+				DemoURL:     "https://padelhive.dwin-studio.my.id",
+				IsPublished: true,
+				SortOrder:   2,
+			},
+			{
+				Slug:           "portfolio-engine",
+				Title:          "Portfolio Engine & Go API Playground (HMAC-SHA256 & Rate Limiter)",
+				DomainCategory: "GO BACKEND & SECURITY SIMULATOR",
+				BadgeLabel:     "GO SINGLE-BINARY SERVER",
+				ArchitectureFlow: []string{
+					"React Client UI",
+					"Go Chi HTTP Router",
+					"HMAC-SHA256 Evaluator",
+					"Atomic Token Bucket",
+					"SQLite (WAL Mode)",
+				},
+				ProblemsChallenges: []string{
+					"Designing a single-binary backend and portfolio platform showcasing Clean Architecture and live sub-millisecond telemetry.",
+					"Providing deterministic zero-allocation Webhook HMAC-SHA256 validation and live Token Bucket rate-limit simulation.",
+				},
+				ArchitectureSolution: []string{
+					"Engineered a single-binary Go backend with Clean Architecture, Chi routing, embedded frontend assets, and SQLite WAL mode.",
+					"Implemented zero-allocation Webhook HMAC-SHA256 signature verification alongside an interactive Token Bucket rate-limiting simulator.",
+				},
+				Metrics: []domain.ImpactMetric{
+					{Label: "Core Server", Value: "Go + Chi Router", Delta: "Clean Architecture binary"},
+					{Label: "API Latency", Value: "Sub-Millisecond", Delta: "SQLite WAL & atomic guards"},
+					{Label: "Webhook Check", Value: "HMAC-SHA256", Delta: "Zero-allocation evaluator"},
+					{Label: "Rate Limiter", Value: "Token Bucket", Delta: "Live burst control simulator"},
+				},
+				TechStack:   []string{"Go", "Chi", "SQLite WAL", "React", "TypeScript"},
+				GithubURL:   "https://github.com/deus-meus/portfolio-me",
+				DocsURL:     "https://github.com/deus-meus/portfolio-me#readme",
+				DemoURL:     "https://dwin-studio.my.id",
+				IsPublished: true,
+				SortOrder:   3,
 			},
 			{
 				Slug:           "navidwirome",
@@ -267,41 +254,7 @@ func SeedData(db *sql.DB) error {
 				DocsURL:     "https://github.com/deus-meus/navidwirome#readme",
 				DemoURL:     "https://navidwirome.dwin-studio.my.id/app/",
 				IsPublished: true,
-				SortOrder:   2,
-			},
-			{
-				Slug:           "padelhive",
-				Title:          "Padel Court Booking Marketplace & High-Speed Booking Engine",
-				DomainCategory: "COMMERCE & REAL-TIME SCHEDULING",
-				BadgeLabel:     "BUN & ELYSIAJS MONOREPO",
-				ArchitectureFlow: []string{
-					"SvelteKit Client",
-					"Eden Treaty Type-Safe RPC",
-					"ElysiaJS HTTP Router",
-					"Prisma Transaction Engine",
-					"PostgreSQL 16 & Midtrans Webhooks",
-				},
-				ProblemsChallenges: []string{
-					"Preventing race conditions and court slot collisions when multiple users attempt to book the same court time window simultaneously.",
-					"Handling the full Midtrans payment lifecycle (settlement, expiration, refunds) securely with idempotency and webhook signature verification.",
-				},
-				ArchitectureSolution: []string{
-					"Implemented transactional court booking validation using Prisma and PostgreSQL, strictly locking slot availability prior to reservation generation.",
-					"Constructed automated Midtrans webhook ingestion with cryptographic signature validation and state reconciliation.",
-					"Leveraged Bun runtime performance and ElysiaJS end-to-end type safety via Eden Treaty to achieve minimal overhead and developer ergonomics.",
-				},
-				Metrics: []domain.ImpactMetric{
-					{Label: "Runtime Engine", Value: "Bun 1.1+", Delta: "Ultra-fast execution"},
-					{Label: "API Architecture", Value: "ElysiaJS + Eden", Delta: "End-to-end type safety"},
-					{Label: "Payment Gateway", Value: "Midtrans Integration", Delta: "Webhooks, payments & refunds"},
-					{Label: "Slot Safety", Value: "ACID Isolation", Delta: "Zero double-booking guarantee"},
-				},
-				TechStack:   []string{"Bun", "ElysiaJS", "Prisma", "PostgreSQL", "SvelteKit", "Midtrans", "Docker"},
-				GithubURL:   "https://github.com/dwinarwastu/padelhive",
-				DocsURL:     "https://github.com/dwinarwastu/padelhive#tech-stack",
-				DemoURL:     "https://padelhive.dwin-studio.my.id",
-				IsPublished: true,
-				SortOrder:   3,
+				SortOrder:   4,
 			},
 		}
 
@@ -319,44 +272,63 @@ func SeedData(db *sql.DB) error {
 		return fmt.Errorf("check skills count: %w", err)
 	}
 
+	var hasNonCVSkill bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM tech_skills WHERE name IN ('Apache Kafka', 'RabbitMQ', 'Kubernetes', 'Fastify', 'Fiber', 'Prometheus', 'BullMQ', 'Jest / Supertest'))").Scan(&hasNonCVSkill)
+
+	var hasLaravelSkill bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM tech_skills WHERE name = 'Laravel')").Scan(&hasLaravelSkill)
+
+	var hasPrismaSkill bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM tech_skills WHERE name = 'Prisma ORM')").Scan(&hasPrismaSkill)
+
+	if skillCount == 0 || hasNonCVSkill || !hasLaravelSkill || !hasPrismaSkill {
+		_, _ = db.ExecContext(ctx, "DELETE FROM tech_skills")
+		skillCount = 0
+	}
+
 	if skillCount == 0 {
 		skillRepo := NewSkillRepository(db)
 
 		skills := []domain.Skill{
 			// Languages
-			{Category: "languages", Name: "TypeScript", IsFeatured: true, SortOrder: 1},
-			{Category: "languages", Name: "Node.js / JavaScript", IsFeatured: true, SortOrder: 2},
-			{Category: "languages", Name: "SQL (PostgreSQL/SQLite)", IsFeatured: true, SortOrder: 3},
-			{Category: "languages", Name: "Go (Golang)", IsFeatured: true, SortOrder: 4},
-			{Category: "languages", Name: "Bun", IsFeatured: true, SortOrder: 5},
+			{Category: "languages", Name: "Go (Golang)", IsFeatured: true, SortOrder: 1},
+			{Category: "languages", Name: "TypeScript", IsFeatured: true, SortOrder: 2},
+			{Category: "languages", Name: "JavaScript", IsFeatured: true, SortOrder: 3},
+			{Category: "languages", Name: "PHP", IsFeatured: true, SortOrder: 4},
+			{Category: "languages", Name: "SQL", IsFeatured: true, SortOrder: 5},
+			{Category: "languages", Name: "HTML/CSS", IsFeatured: true, SortOrder: 6},
 			// Frameworks
 			{Category: "frameworks", Name: "NestJS", IsFeatured: true, SortOrder: 1},
-			{Category: "frameworks", Name: "Fastify", IsFeatured: true, SortOrder: 2},
-			{Category: "frameworks", Name: "Express", IsFeatured: true, SortOrder: 3},
-			{Category: "frameworks", Name: "Go Chi", IsFeatured: true, SortOrder: 4},
-			{Category: "frameworks", Name: "Fiber", IsFeatured: true, SortOrder: 5},
-			{Category: "frameworks", Name: "Elysia", IsFeatured: true, SortOrder: 6},
+			{Category: "frameworks", Name: "Bun", IsFeatured: true, SortOrder: 2},
+			{Category: "frameworks", Name: "Node.js", IsFeatured: true, SortOrder: 3},
+			{Category: "frameworks", Name: "ElysiaJS", IsFeatured: true, SortOrder: 4},
+			{Category: "frameworks", Name: "Express", IsFeatured: true, SortOrder: 5},
+			{Category: "frameworks", Name: "Laravel", IsFeatured: true, SortOrder: 6},
+			{Category: "frameworks", Name: "Go Chi", IsFeatured: true, SortOrder: 7},
+			{Category: "frameworks", Name: "RESTful APIs", IsFeatured: true, SortOrder: 8},
 			// Databases
 			{Category: "databases", Name: "PostgreSQL", IsFeatured: true, SortOrder: 1},
-			{Category: "databases", Name: "Redis Cluster", IsFeatured: true, SortOrder: 2},
-			{Category: "databases", Name: "SQLite", IsFeatured: true, SortOrder: 3},
-			{Category: "databases", Name: "MongoDB", IsFeatured: true, SortOrder: 4},
-			// Queues
-			{Category: "queues", Name: "BullMQ", IsFeatured: true, SortOrder: 1},
-			{Category: "queues", Name: "Redis Streams & Pub/Sub", IsFeatured: true, SortOrder: 2},
-			{Category: "queues", Name: "Apache Kafka", IsFeatured: true, SortOrder: 3},
-			{Category: "queues", Name: "RabbitMQ", IsFeatured: true, SortOrder: 4},
-			// DevOps
+			{Category: "databases", Name: "MongoDB", IsFeatured: true, SortOrder: 2},
+			{Category: "databases", Name: "Redis", IsFeatured: true, SortOrder: 3},
+			{Category: "databases", Name: "SQLite (WAL Mode)", IsFeatured: true, SortOrder: 4},
+			{Category: "databases", Name: "Prisma ORM", IsFeatured: true, SortOrder: 5},
+			{Category: "databases", Name: "MySQL", IsFeatured: true, SortOrder: 6},
+			// Architecture & Real-Time (stored under 'queues' category key for UI/Admin compatibility)
+			{Category: "queues", Name: "Multi-Tenant Systems", IsFeatured: true, SortOrder: 1},
+			{Category: "queues", Name: "WebSockets", IsFeatured: true, SortOrder: 2},
+			{Category: "queues", Name: "Socket.IO", IsFeatured: true, SortOrder: 3},
+			{Category: "queues", Name: "Midtrans Webhooks", IsFeatured: true, SortOrder: 4},
+			{Category: "queues", Name: "HMAC-SHA256 / SHA512", IsFeatured: true, SortOrder: 5},
+			// DevOps & Infrastructure
 			{Category: "devops", Name: "Docker", IsFeatured: true, SortOrder: 1},
-			{Category: "devops", Name: "Docker Compose", IsFeatured: true, SortOrder: 2},
-			{Category: "devops", Name: "Kubernetes", IsFeatured: true, SortOrder: 3},
-			{Category: "devops", Name: "GitHub Actions", IsFeatured: true, SortOrder: 4},
-			{Category: "devops", Name: "Linux / Bash", IsFeatured: true, SortOrder: 5},
+			{Category: "devops", Name: "Git", IsFeatured: true, SortOrder: 2},
+			{Category: "devops", Name: "MinIO", IsFeatured: true, SortOrder: 3},
+			{Category: "devops", Name: "MikroTik & FreeRADIUS", IsFeatured: true, SortOrder: 4},
+			{Category: "devops", Name: "Linux", IsFeatured: true, SortOrder: 5},
 			// Observability & Testing
-			{Category: "observability", Name: "Prometheus", IsFeatured: true, SortOrder: 1},
-			{Category: "observability", Name: "Grafana", IsFeatured: true, SortOrder: 2},
+			{Category: "observability", Name: "Grafana", IsFeatured: true, SortOrder: 1},
+			{Category: "observability", Name: "Loki", IsFeatured: true, SortOrder: 2},
 			{Category: "observability", Name: "Go Test (AAA)", IsFeatured: true, SortOrder: 3},
-			{Category: "observability", Name: "Jest / Supertest", IsFeatured: true, SortOrder: 4},
 		}
 
 		for _, s := range skills {
@@ -373,10 +345,13 @@ func SeedData(db *sql.DB) error {
 		return fmt.Errorf("check exp count: %w", err)
 	}
 
-	var hasV1 bool
-	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM experiences WHERE company_tagline LIKE '%Nonton+ V1%')").Scan(&hasV1)
+	var hasNetapps bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM experiences WHERE achievements LIKE '%Netapps%' OR core_focus LIKE '%Netapps%')").Scan(&hasNetapps)
 
-	if expCount < 4 || !hasV1 {
+	var hasOldRole bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM experiences WHERE role_title IN ('Programmer (Backend Developer)', 'Programmer Intern'))").Scan(&hasOldRole)
+
+	if expCount < 4 || !hasNetapps || hasOldRole {
 		_, _ = db.ExecContext(ctx, "DELETE FROM experiences")
 		expCount = 0
 	}
@@ -386,123 +361,123 @@ func SeedData(db *sql.DB) error {
 
 		experiences := []domain.Experience{
 			{
-				RoleTitle:      "Programmer (Backend Developer)",
+				RoleTitle:      "Backend Engineer",
 				CompanyName:    "PT. Semua Aplikasi Indonesia",
-				CompanyTagline: "Nonton+ V2 — IPTV Hospitality & Multi-Tenant Management",
+				CompanyTagline: "Nonton+ V2 & Netapps — Hospitality IPTV & ISP Management",
 				EmploymentType: "Full-time • On-site",
 				Location:       "Denpasar, Bali",
 				StartDate:      "Aug 2025",
 				EndDate:        "Present",
 				IsActive:       true,
-				CoreFocus:      "Built the backend of Nonton+ V2 for the hospitality sector from scratch using NestJS, Node.js, and MongoDB. Implemented multi-tenant hotel and hospitality management, real-time communication via Socket.IO, caching via Redis, object storage with MinIO, and observability using Grafana and Loki.",
+				CoreFocus:      "Architected and engineered the core multi-tenant backend for Nonton+ V2 (Hospitality IPTV) using NestJS, MongoDB, Redis caching (~45% read-overhead reduction, <20ms p99), and Socket.IO (1,000+ concurrent displays), plus backend services for Netapps (ISP Management SaaS) integrating MikroTik and FreeRADIUS.",
 				Achievements: []domain.ExperienceAchievement{
 					{
 						Number:      "01.",
-						Title:       "IPTV Hospitality Backend",
-						Metric:      "NestJS & Mongo",
-						Description: "Built backend architecture from scratch using MongoDB for multi-tenant IPTV services and high-write device playback telemetry.",
+						Title:       "Nonton+ V2 Multi-Tenant IPTV",
+						Metric:      "NestJS & MongoDB",
+						Description: "Architected and engineered the core multi-tenant backend from scratch using NestJS and MongoDB, serving hotel clients with strict tenant-level data isolation.",
 					},
 					{
 						Number:      "02.",
-						Title:       "Real-Time Sockets & Telemetry",
-						Metric:      "Clustered Sockets",
-						Description: "Implemented real-time communication and hospitality guest engagement features using Socket.IO.",
+						Title:       "Query & Cache Optimization",
+						Metric:      "<20ms p99 • ~45%",
+						Description: "Reduced database read-overhead by ~45% and slashed p99 response times to <20ms by implementing high-performance Redis caching layers and connection pooling.",
 					},
 					{
 						Number:      "03.",
-						Title:       "Multi-Tenant Hotel System",
-						Metric:      "Multi-Tenant Core",
-						Description: "Contributed to a team developing a multi-tenant management system for hotel properties.",
+						Title:       "Bidirectional Real-Time Telemetry",
+						Metric:      "1,000+ Displays",
+						Description: "Implemented low-latency bidirectional real-time telemetry and device communication protocols using Socket.IO, maintaining stable persistent connections across 1,000+ concurrent hotel room displays.",
 					},
 					{
 						Number:      "04.",
-						Title:       "Observability & Storage",
-						Metric:      "Grafana & MinIO",
-						Description: "Used Redis for caching, MinIO for object storage, and performed system observability with Grafana and Loki.",
+						Title:       "Netapps ISP Management SaaS",
+						Metric:      "MikroTik & RADIUS",
+						Description: "Engineered backend services for Netapps (ISP Management SaaS), integrating MikroTik/RADIUS for automated subscriber provisioning and scheduled invoice billing workers with 429 rate-limit retry backoff.",
 					},
 				},
-				TechStack: []string{"NestJS", "Node.js", "MongoDB", "Mongoose", "Redis", "Socket.IO", "MinIO", "Grafana", "Loki", "Docker"},
+				TechStack: []string{"NestJS", "Node.js", "MongoDB", "Redis", "Socket.IO", "MikroTik", "FreeRADIUS", "MinIO", "Grafana", "Loki", "Docker"},
 				SortOrder: 1,
 			},
 			{
-				RoleTitle:      "Programmer Intern",
+				RoleTitle:      "Backend Developer Intern",
 				CompanyName:    "PT. Semua Aplikasi Indonesia",
-				CompanyTagline: "Nonton+ V1 — Hospital IPTV & Patient Care System",
+				CompanyTagline: "Nonton+ Hospital (V1) — Inpatient Survey & Emergency Nurse-Call",
 				EmploymentType: "Internship",
 				Location:       "Denpasar, Bali",
 				StartDate:      "Feb 2025",
 				EndDate:        "Jun 2025",
 				IsActive:       false,
-				CoreFocus:      "Developed the backend for patient satisfaction surveys and real-time nurse-call features on Nonton+ V1 (IPTV application for hospitals) using Node.js, Express, MongoDB, and Socket.IO.",
+				CoreFocus:      "Developed backend RESTful APIs for inpatient survey modules and real-time emergency nurse-call features on the Nonton+ Hospital application using Node.js and Socket.IO.",
 				Achievements: []domain.ExperienceAchievement{
 					{
 						Number:      "01.",
-						Title:       "Hospital Nurse-Call System",
-						Metric:      "Socket.IO Real-Time",
-						Description: "Implemented real-time emergency nurse-call communication protocol between patient rooms and nursing stations.",
+						Title:       "Inpatient Survey & Nurse-Call APIs",
+						Metric:      "Node.js & Socket.IO",
+						Description: "Developed backend RESTful APIs for inpatient survey modules and real-time emergency nurse-call features on the Nonton+ Hospital application.",
 					},
 					{
 						Number:      "02.",
-						Title:       "Patient Survey Module",
-						Metric:      "Node.js & MongoDB",
-						Description: "Developed REST API endpoints and data models for inpatient hospital satisfaction surveys and feedback collection.",
+						Title:       "Telemetry & Socket Reliability",
+						Metric:      "Cross-Team Testing",
+						Description: "Collaborated with cross-functional teams to test socket connection reliability and telemetry payload parsing across hospital room devices.",
 					},
 				},
-				TechStack: []string{"Node.js", "Express", "MongoDB", "Mongoose", "Socket.IO", "REST API"},
+				TechStack: []string{"Node.js", "Socket.IO", "RESTful APIs", "JSON Telemetry"},
 				SortOrder: 2,
 			},
 			{
-				RoleTitle:      "Programmer Intern",
+				RoleTitle:      "Software Engineer Intern",
 				CompanyName:    "CV. Natusi",
-				CompanyTagline: "Healthcare & Hospital Information Systems",
+				CompanyTagline: "RSUD Dr. Wahidin Sudiro Husodo — Emergency Room (IGD) Web System",
 				EmploymentType: "Internship",
 				Location:       "Mojokerto, Jawa Timur",
 				StartDate:      "Jun 2024",
 				EndDate:        "Aug 2024",
 				IsActive:       false,
-				CoreFocus:      "Developed the medication and fluid administration menu for the emergency room (IGD) website of RSUD Dr. Wahidin Sudiro Husodo.",
+				CoreFocus:      "Developed the digital medication and fluid administration tracking module for the emergency room (IGD) website of RSUD Dr. Wahidin Sudiro Husodo using Laravel and MySQL, cutting manual documentation time by ~30%.",
 				Achievements: []domain.ExperienceAchievement{
 					{
 						Number:      "01.",
-						Title:       "IGD Hospital Portal",
-						Metric:      "RSUD Dr. Wahidin",
-						Description: "Developed medication and fluid administration module for hospital emergency department.",
+						Title:       "IGD Medication & Fluid Module",
+						Metric:      "Laravel & MySQL",
+						Description: "Developed the digital medication and fluid administration tracking module for the emergency room (IGD) website of RSUD Dr. Wahidin Sudiro Husodo.",
 					},
 					{
 						Number:      "02.",
-						Title:       "Clinical Workflow",
-						Metric:      "Digitalization",
-						Description: "Streamlined patient medical administration and record tracking for hospital personnel.",
+						Title:       "Clinical Workflow Efficiency",
+						Metric:      "~30% Time Saved",
+						Description: "Streamlined clinical data entry workflows, reducing manual documentation time for medical personnel by ~30% and eliminating manual transcription errors.",
 					},
 				},
-				TechStack: []string{"PHP", "Laravel", "MySQL", "JavaScript", "Bootstrap"},
+				TechStack: []string{"PHP", "Laravel", "MySQL", "HTML/CSS", "JavaScript"},
 				SortOrder: 3,
 			},
 			{
-				RoleTitle:      "Programmer Intern",
+				RoleTitle:      "Backend Developer Intern",
 				CompanyName:    "PT. Anekapay Teknologi Indonesia",
-				CompanyTagline: "Fintech & Payment Solutions",
+				CompanyTagline: "E-Commerce Catalog Extraction & Payment Workflows",
 				EmploymentType: "Internship",
 				Location:       "Kediri, Jawa Timur",
 				StartDate:      "Jul 2020",
 				EndDate:        "Sep 2020",
 				IsActive:       false,
-				CoreFocus:      "Built a web scraper for Shopee's API and displayed product names and prices using Golang.",
+				CoreFocus:      "Developed a concurrent web scraper using Go (Golang) to extract product catalogs, pricing, and merchant data from e-commerce platforms and processed JSON pipelines for downstream payment workflows.",
 				Achievements: []domain.ExperienceAchievement{
 					{
 						Number:      "01.",
-						Title:       "Shopee API Scraper",
-						Metric:      "Golang Scraper",
-						Description: "Built high-efficiency web scraper extracting product catalogs, prices, and merchant data.",
+						Title:       "Concurrent E-Commerce Scraper",
+						Metric:      "Go (Golang)",
+						Description: "Developed a concurrent web scraper using Go (Golang) to extract product catalogs, pricing, and merchant data from e-commerce platforms.",
 					},
 					{
 						Number:      "02.",
-						Title:       "Data Processing Pipeline",
-						Metric:      "Concurrent Go",
-						Description: "Formatted and displayed structured marketplace product data for commerce workflows using Golang.",
+						Title:       "JSON Payment Data Pipelines",
+						Metric:      "JSON Pipelines",
+						Description: "Structured and parsed raw JSON marketplace data pipelines for downstream payment and commerce workflows.",
 					},
 				},
-				TechStack: []string{"Go (Golang)", "HTTP Client", "JSON Parsing", "REST API"},
+				TechStack: []string{"Go (Golang)", "HTTP Client", "JSON Parsing", "RESTful APIs"},
 				SortOrder: 4,
 			},
 		}

@@ -11,45 +11,39 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ caseStudies = [] }) =>
   const { lang, t } = useLanguage();
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
 
-  const filterOptions = useMemo(() => {
-    const counts = {
-      all: caseStudies.length,
-      golang: caseStudies.filter((cs) => cs.tech_stack?.some((t) => /^go$|golang/i.test(t)) || /navidwirome/i.test(cs.slug)).length,
-      queues: caseStudies.filter((cs) => cs.tech_stack?.some((t) => /bullmq|redis|lua/i.test(t)) || /hookbridge|guardrail|notihub/i.test(cs.slug)).length,
-      realtime: caseStudies.filter((cs) => cs.tech_stack?.some((t) => /socket|sse|pub\/sub/i.test(t)) || /notihub|nontonplus|navidwirome/i.test(cs.slug)).length,
-      bun: caseStudies.filter((cs) => cs.tech_stack?.some((t) => /bun|elysia|prisma/i.test(t)) || cs.slug === 'padelhive').length,
-      mongodb: caseStudies.filter((cs) => cs.tech_stack?.some((t) => /mongo/i.test(t)) || cs.slug === 'nontonplus-v2-backend').length,
-    };
+  const filterDefs = useMemo(() => [
+    { id: 'all', label: t.allProjects, match: () => true },
+    {
+      id: 'golang',
+      label: 'Go (Golang)',
+      match: (cs: CaseStudy) => cs.tech_stack?.some((tech) => /^go$|golang/i.test(tech)) || /navidwirome|portfolio-engine/i.test(cs.slug),
+    },
+    {
+      id: 'realtime',
+      label: 'Real-Time & Socket.IO',
+      match: (cs: CaseStudy) => cs.tech_stack?.some((tech) => /socket|subsonic/i.test(tech)) || /nontonplus|navidwirome/i.test(cs.slug),
+    },
+    {
+      id: 'bun',
+      label: 'Bun & ElysiaJS',
+      match: (cs: CaseStudy) => cs.tech_stack?.some((tech) => /bun|elysia|prisma/i.test(tech)) || cs.slug === 'padelhive',
+    },
+    {
+      id: 'mongodb',
+      label: 'MongoDB & Redis',
+      match: (cs: CaseStudy) => cs.tech_stack?.some((tech) => /mongo|redis/i.test(tech)) || cs.slug === 'nontonplus-v2-backend',
+    },
+  ], [t.allProjects]);
 
-    return [
-      { id: 'all', label: t.allProjects, count: counts.all },
-      { id: 'golang', label: 'Go (Golang)', count: counts.golang },
-      { id: 'queues', label: lang === 'id' ? 'Redis & Queues' : 'Redis & Queues', count: counts.queues },
-      { id: 'realtime', label: lang === 'id' ? 'Real-Time & Webhooks' : 'Real-Time & Webhooks', count: counts.realtime },
-      { id: 'bun', label: 'Bun & ElysiaJS', count: counts.bun },
-      { id: 'mongodb', label: 'MongoDB & NoSQL', count: counts.mongodb },
-    ];
-  }, [caseStudies, lang, t]);
+  const filterOptions = useMemo(
+    () => filterDefs.map(({ id, label, match }) => ({ id, label, count: caseStudies.filter(match).length })),
+    [caseStudies, filterDefs],
+  );
 
   const filteredCaseStudies = useMemo(() => {
-    if (selectedFilter === 'all') return caseStudies;
-    if (selectedFilter === 'golang') {
-      return caseStudies.filter((cs) => cs.tech_stack?.some((t) => /^go$|golang/i.test(t)) || /navidwirome/i.test(cs.slug));
-    }
-    if (selectedFilter === 'queues') {
-      return caseStudies.filter((cs) => cs.tech_stack?.some((t) => /bullmq|redis|lua/i.test(t)) || /hookbridge|guardrail|notihub/i.test(cs.slug));
-    }
-    if (selectedFilter === 'realtime') {
-      return caseStudies.filter((cs) => cs.tech_stack?.some((t) => /socket|sse|pub\/sub/i.test(t)) || /notihub|nontonplus|navidwirome/i.test(cs.slug));
-    }
-    if (selectedFilter === 'bun') {
-      return caseStudies.filter((cs) => cs.tech_stack?.some((t) => /bun|elysia|prisma/i.test(t)) || cs.slug === 'padelhive');
-    }
-    if (selectedFilter === 'mongodb') {
-      return caseStudies.filter((cs) => cs.tech_stack?.some((t) => /mongo/i.test(t)) || cs.slug === 'nontonplus-v2-backend');
-    }
-    return caseStudies;
-  }, [caseStudies, selectedFilter]);
+    const active = filterDefs.find((opt) => opt.id === selectedFilter);
+    return active ? caseStudies.filter(active.match) : caseStudies;
+  }, [caseStudies, filterDefs, selectedFilter]);
 
   return (
     <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 sm:py-12 border-t border-brand-200" id="case-studies">
