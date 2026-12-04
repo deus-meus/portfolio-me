@@ -115,10 +115,13 @@ export interface Translations {
   credTitle: string;
   credDesc: string;
   verifiedBadge: string;
+  inProgressBadge: string;
   issuedLabel: string;
+  periodLabel: string;
   credOverrides: Record<string, {
     title?: string;
     issuer?: string;
+    issue_date?: string;
   }>;
 
   // API Playground Section
@@ -269,7 +272,9 @@ export const translations: Record<Language, Translations> = {
     credTitle: "Certifications & Education",
     credDesc: "Formal education background in software engineering and verified technical specializations.",
     verifiedBadge: "Verified",
+    inProgressBadge: "In Progress",
     issuedLabel: "Issued: ",
+    periodLabel: "Period: ",
     credOverrides: {},
 
     // API Playground Section
@@ -631,8 +636,16 @@ export const translations: Record<Language, Translations> = {
     credTitle: "Pendidikan & Sertifikasi",
     credDesc: "Latar belakang pendidikan formal rekayasa perangkat lunak dan kualifikasi teknis terverifikasi.",
     verifiedBadge: "Terverifikasi",
+    inProgressBadge: "Sedang Berjalan",
     issuedLabel: "Diterbitkan: ",
-    credOverrides: {},
+    periodLabel: "Periode: ",
+    credOverrides: {
+      "UT-S1-SI-2026": {
+        title: "S1 Sistem Informasi",
+        issuer: "Universitas Terbuka • Indonesia (Kuliah Online)",
+        issue_date: "Sep 2026 – Sekarang",
+      },
+    },
 
     // API Playground Section
     apiTag: "[05] INTERAKTIF BACKEND & WEBHOOK PLAYGROUND",

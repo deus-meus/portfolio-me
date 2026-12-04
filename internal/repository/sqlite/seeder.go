@@ -520,9 +520,8 @@ func SeedData(db *sql.DB) error {
 		return fmt.Errorf("check credentials count: %w", err)
 	}
 
+	credRepo := NewCredentialRepository(db)
 	if credCount == 0 {
-		credRepo := NewCredentialRepository(db)
-
 		creds := []domain.Credential{
 			{
 				Title:           "D3 Informatics Management (Manajemen Informatika)",
@@ -545,6 +544,28 @@ func SeedData(db *sql.DB) error {
 			if err := credRepo.Create(ctx, &c); err != nil {
 				return fmt.Errorf("seed credential: %w", err)
 			}
+		}
+	}
+
+	var hasUT bool
+	err = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM credentials WHERE credential_id = 'UT-S1-SI-2026' OR LOWER(issuer) LIKE '%universitas terbuka%')").Scan(&hasUT)
+	if err != nil {
+		return fmt.Errorf("check UT credential: %w", err)
+	}
+	if !hasUT {
+		if _, err := db.ExecContext(ctx, "UPDATE credentials SET sort_order = sort_order + 1"); err != nil {
+			return fmt.Errorf("shift credential sort_order: %w", err)
+		}
+		ut := domain.Credential{
+			Title:           "Bachelor's Degree in Information Systems",
+			Issuer:          "Universitas Terbuka • Indonesia (Online Study)",
+			CredentialID:    "UT-S1-SI-2026",
+			VerificationURL: "https://www.ut.ac.id",
+			IssueDate:       "Sep 2026 – Present",
+			SortOrder:       1,
+		}
+		if err := credRepo.Create(ctx, &ut); err != nil {
+			return fmt.Errorf("seed UT credential: %w", err)
 		}
 	}
 
