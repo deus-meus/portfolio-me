@@ -14,11 +14,18 @@ export const StatusBanner: React.FC<StatusBannerProps> = ({
   noticePeriod,
   email = "dwinarwastu02@gmail.com",
 }) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
-  const displayStatus = status || t.status;
-  const displayLocation = location || t.locationText;
-  const displayNotice = noticePeriod || t.noticePeriodText;
+  const displayStatus = lang === 'id' ? t.status : (status || t.status);
+  const displayLocation = lang === 'id' ? t.locationText : (location || t.locationText);
+  const displayNotice =
+    lang === 'id'
+      ? t.noticePeriodText
+      : noticePeriod
+        ? noticePeriod.toLowerCase().startsWith('notice')
+          ? noticePeriod
+          : `Notice Period: ${noticePeriod}`
+        : t.noticePeriodText;
 
   return (
     <div className="bg-brand-900 text-brand-200 text-[11px] sm:text-xs py-1.5 px-3 sm:px-4 border-b border-brand-800">

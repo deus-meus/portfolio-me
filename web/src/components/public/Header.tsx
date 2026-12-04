@@ -10,7 +10,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   fullName = "Narwastu Dwi Nilan Bara' Allo",
-  roleTitle = "Backend Developer",
+  roleTitle = "Backend Engineer",
   resumeUrl = "/resume.pdf",
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </div>
             <span className="text-[11px] font-mono text-brand-500 hidden xl:block pt-0.5">
-              RESTful APIs, Queues & Distributed Systems
+              Multi-Tenant Backends, Real-Time & Go APIs
             </span>
           </a>
         </div>
@@ -62,36 +62,31 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Action Buttons & Mobile Hamburger */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Language Toggle Segmented Switch */}
-          <div className="inline-flex items-center gap-1.5 shrink-0">
-            <span className="text-[10px] font-mono font-bold text-brand-500 uppercase tracking-wider hidden sm:inline">
-              {lang === 'id' ? 'BAHASA:' : 'LANG:'}
-            </span>
-            <div className="inline-flex items-center p-0.5 bg-brand-100 border border-brand-300 font-mono text-xs shadow-2xs">
-              <button
-                type="button"
-                onClick={() => setLang('id')}
-                className={`px-2.5 py-1 text-xs font-bold transition-all ${
-                  lang === 'id'
-                    ? 'bg-brand-900 text-white shadow-xs'
-                    : 'text-brand-600 hover:text-brand-900'
-                }`}
-                title="Beralih ke Bahasa Indonesia"
-              >
-                ID
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                className={`px-2.5 py-1 text-xs font-bold transition-all ${
-                  lang === 'en'
-                    ? 'bg-brand-900 text-white shadow-xs'
-                    : 'text-brand-600 hover:text-brand-900'
-                }`}
-                title="Switch to English"
-              >
-                EN
-              </button>
-            </div>
+          <div className="inline-flex items-center p-0.5 bg-brand-100 border border-brand-300 font-mono text-xs shadow-2xs shrink-0">
+            <button
+              type="button"
+              onClick={() => setLang('id')}
+              className={`px-2.5 py-1 text-xs font-bold transition-all ${
+                lang === 'id'
+                  ? 'bg-brand-900 text-white shadow-xs'
+                  : 'text-brand-600 hover:text-brand-900'
+              }`}
+              title="Beralih ke Bahasa Indonesia"
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`px-2.5 py-1 text-xs font-bold transition-all ${
+                lang === 'en'
+                  ? 'bg-brand-900 text-white shadow-xs'
+                  : 'text-brand-600 hover:text-brand-900'
+              }`}
+              title="Switch to English"
+            >
+              EN
+            </button>
           </div>
 
           <a

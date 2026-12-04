@@ -401,7 +401,9 @@ export const ApiPlayground: React.FC = () => {
                 )}
                 {webhookLogs.length === 0 ? (
                   <div className="text-brand-500 py-3 text-center text-[11px] italic">
-                    Click "{t.dispatchBtn}" to simulate HMAC verification live.
+                    {lang === 'id'
+                      ? `Klik "${t.dispatchBtn}" untuk simulasi verifikasi HMAC secara langsung.`
+                      : `Click "${t.dispatchBtn}" to simulate HMAC verification live.`}
                   </div>
                 ) : (
                   webhookLogs.map((log) => (
@@ -427,8 +429,8 @@ export const ApiPlayground: React.FC = () => {
                         </span>
                       </div>
                       <div className="text-[10px] text-brand-400 space-y-0.5 pl-2 border-l border-brand-800">
-                        <div className="truncate">Provided: {log.providedSig}</div>
-                        <div className="truncate text-brand-300">Expected: {log.expectedSig}</div>
+                        <div className="truncate">{t.providedSig}{log.providedSig}</div>
+                        <div className="truncate text-brand-300">{t.expectedSig}{log.expectedSig}</div>
                       </div>
                     </div>
                   ))
@@ -511,19 +513,27 @@ export const ApiPlayground: React.FC = () => {
                 {/* Rate Limiter Spec & Metadata Summary Tile */}
                 <div className="grid grid-cols-2 gap-2 p-2 bg-brand-50 border border-brand-200 font-mono text-[10px]">
                   <div>
-                    <span className="text-brand-500 uppercase block font-medium">Algoritma Engine</span>
-                    <span className="font-bold text-brand-900 block mt-0.5">Token Bucket (Lua Redis)</span>
+                    <span className="text-brand-500 uppercase block font-medium">
+                      {lang === 'id' ? 'Algoritma Engine' : 'Engine Algorithm'}
+                    </span>
+                    <span className="font-bold text-brand-900 block mt-0.5">Token Bucket (Atomic)</span>
                   </div>
                   <div>
-                    <span className="text-brand-500 uppercase block font-medium">Header HTTP Response</span>
+                    <span className="text-brand-500 uppercase block font-medium">
+                      {lang === 'id' ? 'Header HTTP Response' : 'HTTP Response Header'}
+                    </span>
                     <span className="font-bold text-emerald-700 block mt-0.5">X-RateLimit-Remaining</span>
                   </div>
                   <div>
-                    <span className="text-brand-500 uppercase block font-medium">Latensi Overhead</span>
+                    <span className="text-brand-500 uppercase block font-medium">
+                      {lang === 'id' ? 'Latensi Overhead' : 'Latency Overhead'}
+                    </span>
                     <span className="font-bold text-brand-900 block mt-0.5">Sub-ms (&lt; 1ms Atomic)</span>
                   </div>
                   <div>
-                    <span className="text-brand-500 uppercase block font-medium">Status Proteksi</span>
+                    <span className="text-brand-500 uppercase block font-medium">
+                      {lang === 'id' ? 'Status Proteksi' : 'Protection Status'}
+                    </span>
                     <span className="font-bold text-emerald-700 block mt-0.5">HTTP 429 Active Guard</span>
                   </div>
                 </div>
@@ -537,7 +547,9 @@ export const ApiPlayground: React.FC = () => {
                 </div>
                 {rlLogs.length === 0 ? (
                   <div className="text-brand-500 py-8 text-center text-[11px] italic">
-                    Click "Send 1 Request" or "Spam 10 Requests" to test rate limiting live.
+                    {lang === 'id'
+                      ? `Klik "${t.sendOneReq}" atau "${t.spamBurstReq}" untuk menguji rate limiting secara langsung.`
+                      : `Click "${t.sendOneReq}" or "${t.spamBurstReq}" to test rate limiting live.`}
                   </div>
                 ) : (
                   rlLogs.map((log) => (

@@ -195,7 +195,7 @@ export const translations: Record<Language, Translations> = {
     heroHeadline: "Engineering Multi-Tenant Backends & Scalable Real-Time Systems.",
     heroBio: "Backend Engineer experienced in building multi-tenant systems (Nonton+ V2), ISP management services (Netapps with MikroTik & FreeRADIUS), and high-concurrency booking applications using NestJS, Node.js, Bun, Go, and Laravel with PostgreSQL, MongoDB, Redis, and Socket.IO. Familiar with Docker, MinIO, Grafana, and Loki.",
     yearsExp: "2+ Years",
-    yearsExpSub: "Backend Eng",
+    yearsExpSub: "Backend Engineering",
     coreFocusLabel: "Core Focus",
     coreFocusVal: "REST & Sockets",
     databasesLabel: "Databases",
@@ -261,7 +261,7 @@ export const translations: Record<Language, Translations> = {
     // Experience Section
     expTag: "[03] WORK HISTORY",
     expTitle: "Professional Experience",
-    expDesc: "Track record of backend technical execution, monolithic decomposition, and large-scale architectural ownership.",
+    expDesc: "Track record of multi-tenant backend architecture, real-time Socket.IO telemetry, database optimization, and ISP service integration.",
     coreFocusPrefix: "Core Focus: ",
     presentLabel: "Present",
 
@@ -270,7 +270,7 @@ export const translations: Record<Language, Translations> = {
     // Credentials Section
     credTag: "[04] CREDENTIALS & QUALIFICATIONS",
     credTitle: "Certifications & Education",
-    credDesc: "Formal education background in software engineering and verified technical specializations.",
+    credDesc: "Formal academic background in information systems, informatics management, and software engineering.",
     verifiedBadge: "Verified",
     inProgressBadge: "In Progress",
     issuedLabel: "Issued: ",
@@ -344,7 +344,7 @@ export const translations: Record<Language, Translations> = {
     heroHeadline: "Merancang Backend Multi-Tenant & Sistem Real-Time Berskala Produksi.",
     heroBio: "Backend Engineer berpengalaman membangun sistem multi-tenant (Nonton+ V2), layanan manajemen ISP (Netapps dengan MikroTik & FreeRADIUS), serta aplikasi berkonkurensi tinggi menggunakan NestJS, Node.js, Bun, Go, dan Laravel dengan PostgreSQL, MongoDB, Redis, dan Socket.IO. Terbiasa dengan Docker, MinIO, Grafana, dan Loki.",
     yearsExp: "2+ Tahun",
-    yearsExpSub: "Backend Eng",
+    yearsExpSub: "Backend Engineering",
     coreFocusLabel: "Fokus Utama",
     coreFocusVal: "REST & Sockets",
     databasesLabel: "Basis Data",
@@ -358,7 +358,7 @@ export const translations: Record<Language, Translations> = {
     recruiterCardTitle: "RINGKASAN REKRUTER",
     recruiterSnapshot: "Profil Ringkas Kandidat Terverifikasi",
     openToWork: "Siap Bekerja",
-    targetRoleLabel: "POSISI INCARAN",
+    targetRoleLabel: "POSISI TARGET",
     targetRoleVal: "Backend Engineer",
     primaryStackLabel: "TECH STACK UTAMA PRODUKSI",
     productionGrade: "Standar Produksi",
@@ -402,7 +402,7 @@ export const translations: Record<Language, Translations> = {
     colSolution: "02. Solusi Arsitektur",
     colResults: "03. Hasil & Dampak Teruji",
     githubRepo: "Repositori GitHub",
-    archBlueprint: "Cetakan Arsitektur",
+    archBlueprint: "Dokumentasi Arsitektur",
     liveDemoApp: "Lihat Web App (Live)",
 
     caseStudyOverrides: {
@@ -426,7 +426,7 @@ export const translations: Record<Language, Translations> = {
         ]
       },
       "padelhive": {
-        title: "Platform Booking Lapangan Olahraga & Payment Engine Berkonkurensi Tinggi",
+        title: "Platform Booking Lapangan Padel & Payment Engine Berkonkurensi Tinggi",
         domain_category: "E-COMMERCE & RESERVASI REAL-TIME",
         badge_label: "BUN & ELYSIAJS MONOREPO",
         problems_challenges: [
@@ -453,7 +453,7 @@ export const translations: Record<Language, Translations> = {
           "Menyediakan verifikasi webhook HMAC-SHA256 berkonsep zero-allocation sekaligus simulator pembatas laju kueri (rate-limiting) yang interaktif."
         ],
         architecture_solution: [
-          "Mengembangkan server single-binary berbasis Go, router Chi, mode WAL SQLite, dan React frontend yang ter-embed dalam satu biner.",
+          "Mengembangkan server single-binary berbasis Go, router Chi, mode WAL SQLite, dan frontend React yang terintegrasi dalam satu biner.",
           "Mengimplementasikan verifikasi webhook HMAC-SHA256 berkonsep zero-allocation serta simulator rate-limiting menggunakan algoritma Token Bucket."
         ],
         metrics: [
@@ -595,7 +595,7 @@ export const translations: Record<Language, Translations> = {
     // Credentials Section
     credTag: "[04] PENDIDIKAN & SERTIFIKASI",
     credTitle: "Pendidikan & Sertifikasi",
-    credDesc: "Latar belakang pendidikan formal rekayasa perangkat lunak dan kualifikasi teknis terverifikasi.",
+    credDesc: "Latar belakang pendidikan formal di bidang sistem informasi, manajemen informatika, dan rekayasa perangkat lunak.",
     verifiedBadge: "Terverifikasi",
     inProgressBadge: "Sedang Berjalan",
     issuedLabel: "Diterbitkan: ",
@@ -609,7 +609,7 @@ export const translations: Record<Language, Translations> = {
     },
 
     // API Playground Section
-    apiTag: "[05] INTERAKTIF BACKEND & WEBHOOK PLAYGROUND",
+    apiTag: "[05] PLAYGROUND BACKEND & WEBHOOK INTERAKTIF",
     apiTitle: "Telemetri Sistem Langsung & Simulator Webhook",
     apiDesc: "Uji query runtime backend Go secara langsung dan simulasikan webhook bertanda tangan kriptografi live di browser.",
     telemetryTitle: "TELEMETRI MESIN RUNTIME",
