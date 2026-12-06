@@ -193,16 +193,16 @@ export const translations: Record<Language, Translations> = {
     // Hero Section
     roleBadge: "BACKEND ENGINEER",
     heroHeadline: "Engineering Multi-Tenant Backends & Scalable Real-Time Systems.",
-    heroBio: "Backend Engineer experienced in building multi-tenant systems (Nonton+ V2), ISP management services (Netapps with MikroTik & FreeRADIUS), and high-concurrency booking applications using NestJS, Node.js, Bun, Go, and Laravel with PostgreSQL, MongoDB, Redis, and Socket.IO. Familiar with Docker, MinIO, Grafana, and Loki.",
+    heroBio: "Backend Engineer primarily working day-to-day with TypeScript, NestJS, and Node.js alongside MongoDB, Redis, and Socket.IO to build multi-tenant systems (Nonton+ V2) and ISP services (Netapps with MikroTik & FreeRADIUS). Also experienced with PostgreSQL, Bun, Laravel, Go (Golang), Docker, MinIO, Grafana, and Loki.",
     yearsExp: "2+ Years",
     yearsExpSub: "Backend Engineering",
     coreFocusLabel: "Core Focus",
     coreFocusVal: "REST & Sockets",
     databasesLabel: "Databases",
-    databasesVal: "PG, Mongo, Redis",
+    databasesVal: "Mongo, PG, Redis",
     databasesSub: "SQL, NoSQL & Cache",
     asyncFlowLabel: "Real-Time",
-    asyncFlowVal: "Socket.IO & Go",
+    asyncFlowVal: "Socket.IO & APIs",
     asyncFlowSub: "Telemetry & Webhooks",
 
     // Recruiter Quick Card
@@ -342,16 +342,16 @@ export const translations: Record<Language, Translations> = {
     // Hero Section
     roleBadge: "BACKEND ENGINEER",
     heroHeadline: "Merancang Backend Multi-Tenant & Sistem Real-Time Berskala Produksi.",
-    heroBio: "Backend Engineer berpengalaman membangun sistem multi-tenant (Nonton+ V2), layanan manajemen ISP (Netapps dengan MikroTik & FreeRADIUS), serta aplikasi berkonkurensi tinggi menggunakan NestJS, Node.js, Bun, Go, dan Laravel dengan PostgreSQL, MongoDB, Redis, dan Socket.IO. Terbiasa dengan Docker, MinIO, Grafana, dan Loki.",
+    heroBio: "Backend Engineer yang dalam keseharian kerja berfokus pada TypeScript, NestJS, dan Node.js bersama MongoDB, Redis, dan Socket.IO untuk membangun sistem multi-tenant (Nonton+ V2) dan layanan ISP (Netapps dengan MikroTik & FreeRADIUS). Juga berpengalaman menggunakan PostgreSQL, Bun, Laravel, Go (Golang), Docker, MinIO, Grafana, dan Loki.",
     yearsExp: "2+ Tahun",
     yearsExpSub: "Backend Engineering",
     coreFocusLabel: "Fokus Utama",
     coreFocusVal: "REST & Sockets",
     databasesLabel: "Basis Data",
-    databasesVal: "PG, Mongo, Redis",
+    databasesVal: "Mongo, PG, Redis",
     databasesSub: "SQL, NoSQL & Cache",
     asyncFlowLabel: "Real-Time",
-    asyncFlowVal: "Socket.IO & Go",
+    asyncFlowVal: "Socket.IO & APIs",
     asyncFlowSub: "Telemetri & Webhook",
 
     // Recruiter Quick Card

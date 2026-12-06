@@ -17,7 +17,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catLanguagesBadge,
       icon: Code2,
       desc: t.catLanguagesDesc,
-      defaultSkills: ['Go (Golang)', 'TypeScript', 'JavaScript', 'PHP', 'SQL', 'HTML/CSS'],
+      defaultSkills: ['TypeScript', 'JavaScript', 'SQL', 'PHP', 'Go (Golang)', 'HTML/CSS'],
     },
     {
       key: 'frameworks',
@@ -25,7 +25,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catFrameworksBadge,
       icon: Layers,
       desc: t.catFrameworksDesc,
-      defaultSkills: ['NestJS', 'Bun', 'Node.js', 'ElysiaJS', 'Express', 'Laravel', 'Go Chi', 'RESTful APIs'],
+      defaultSkills: ['NestJS', 'Node.js', 'Bun', 'ElysiaJS', 'Express', 'Laravel', 'Go Chi', 'RESTful APIs'],
     },
     {
       key: 'databases',
@@ -33,7 +33,7 @@ export const TechStack: React.FC<TechStackProps> = ({ skills }) => {
       badge: t.catDatabasesBadge,
       icon: Database,
       desc: t.catDatabasesDesc,
-      defaultSkills: ['PostgreSQL', 'MongoDB', 'Redis', 'SQLite (WAL Mode)', 'Prisma ORM', 'MySQL'],
+      defaultSkills: ['MongoDB', 'PostgreSQL', 'Redis', 'SQLite (WAL Mode)', 'Prisma ORM', 'MySQL'],
     },
     {
       key: 'queues',

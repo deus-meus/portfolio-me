@@ -21,7 +21,8 @@ func SeedData(db *sql.DB) error {
 	}
 
 	cvHeadline := "Engineering Multi-Tenant Backends & Scalable Real-Time Systems"
-	cvBio := "Backend Engineer experienced in building multi-tenant systems (Nonton+ V2), ISP management services (Netapps with MikroTik & FreeRADIUS), and high-concurrency booking applications using NestJS, Node.js, Bun, Go, and Laravel with PostgreSQL, MongoDB, Redis, and Socket.IO. Familiar with Docker, MinIO, Grafana, and Loki."
+	oldBio := "Backend Engineer experienced in building multi-tenant systems (Nonton+ V2), ISP management services (Netapps with MikroTik & FreeRADIUS), and high-concurrency booking applications using NestJS, Node.js, Bun, Go, and Laravel with PostgreSQL, MongoDB, Redis, and Socket.IO. Familiar with Docker, MinIO, Grafana, and Loki."
+	cvBio := "Backend Engineer primarily working day-to-day with TypeScript, NestJS, and Node.js alongside MongoDB, Redis, and Socket.IO to build multi-tenant systems (Nonton+ V2) and ISP services (Netapps with MikroTik & FreeRADIUS). Also experienced with PostgreSQL, Bun, Laravel, Go (Golang), Docker, MinIO, Grafana, and Loki."
 
 	if profileCount == 0 {
 		profileQuery := `
@@ -54,8 +55,8 @@ func SeedData(db *sql.DB) error {
 		}
 	} else {
 		_, err = db.ExecContext(ctx,
-			`UPDATE portfolio_profile SET role_title = ?, headline = ?, bio = ?, p99_latency = ? WHERE role_title = 'Backend Developer'`,
-			"Backend Engineer", cvHeadline, cvBio, "< 20ms",
+			`UPDATE portfolio_profile SET role_title = ?, headline = ?, bio = ?, p99_latency = ? WHERE role_title = 'Backend Developer' OR bio = ?`,
+			"Backend Engineer", cvHeadline, cvBio, "< 20ms", oldBio,
 		)
 		if err != nil {
 			return fmt.Errorf("sync profile with CV: %w", err)
@@ -281,7 +282,10 @@ func SeedData(db *sql.DB) error {
 	var hasPrismaSkill bool
 	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM tech_skills WHERE name = 'Prisma ORM')").Scan(&hasPrismaSkill)
 
-	if skillCount == 0 || hasNonCVSkill || !hasLaravelSkill || !hasPrismaSkill {
+	var hasGoFirst bool
+	_ = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM tech_skills WHERE category = 'languages' AND name = 'Go (Golang)' AND sort_order = 1)").Scan(&hasGoFirst)
+
+	if skillCount == 0 || hasNonCVSkill || !hasLaravelSkill || !hasPrismaSkill || hasGoFirst {
 		_, _ = db.ExecContext(ctx, "DELETE FROM tech_skills")
 		skillCount = 0
 	}
@@ -291,24 +295,24 @@ func SeedData(db *sql.DB) error {
 
 		skills := []domain.Skill{
 			// Languages
-			{Category: "languages", Name: "Go (Golang)", IsFeatured: true, SortOrder: 1},
-			{Category: "languages", Name: "TypeScript", IsFeatured: true, SortOrder: 2},
-			{Category: "languages", Name: "JavaScript", IsFeatured: true, SortOrder: 3},
+			{Category: "languages", Name: "TypeScript", IsFeatured: true, SortOrder: 1},
+			{Category: "languages", Name: "JavaScript", IsFeatured: true, SortOrder: 2},
+			{Category: "languages", Name: "SQL", IsFeatured: true, SortOrder: 3},
 			{Category: "languages", Name: "PHP", IsFeatured: true, SortOrder: 4},
-			{Category: "languages", Name: "SQL", IsFeatured: true, SortOrder: 5},
+			{Category: "languages", Name: "Go (Golang)", IsFeatured: true, SortOrder: 5},
 			{Category: "languages", Name: "HTML/CSS", IsFeatured: true, SortOrder: 6},
 			// Frameworks
 			{Category: "frameworks", Name: "NestJS", IsFeatured: true, SortOrder: 1},
-			{Category: "frameworks", Name: "Bun", IsFeatured: true, SortOrder: 2},
-			{Category: "frameworks", Name: "Node.js", IsFeatured: true, SortOrder: 3},
+			{Category: "frameworks", Name: "Node.js", IsFeatured: true, SortOrder: 2},
+			{Category: "frameworks", Name: "Bun", IsFeatured: true, SortOrder: 3},
 			{Category: "frameworks", Name: "ElysiaJS", IsFeatured: true, SortOrder: 4},
 			{Category: "frameworks", Name: "Express", IsFeatured: true, SortOrder: 5},
 			{Category: "frameworks", Name: "Laravel", IsFeatured: true, SortOrder: 6},
 			{Category: "frameworks", Name: "Go Chi", IsFeatured: true, SortOrder: 7},
 			{Category: "frameworks", Name: "RESTful APIs", IsFeatured: true, SortOrder: 8},
 			// Databases
-			{Category: "databases", Name: "PostgreSQL", IsFeatured: true, SortOrder: 1},
-			{Category: "databases", Name: "MongoDB", IsFeatured: true, SortOrder: 2},
+			{Category: "databases", Name: "MongoDB", IsFeatured: true, SortOrder: 1},
+			{Category: "databases", Name: "PostgreSQL", IsFeatured: true, SortOrder: 2},
 			{Category: "databases", Name: "Redis", IsFeatured: true, SortOrder: 3},
 			{Category: "databases", Name: "SQLite (WAL Mode)", IsFeatured: true, SortOrder: 4},
 			{Category: "databases", Name: "Prisma ORM", IsFeatured: true, SortOrder: 5},

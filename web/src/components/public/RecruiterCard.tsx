@@ -58,7 +58,7 @@ export const RecruiterCard: React.FC<RecruiterCardProps> = ({ profile }) => {
             </span>
           </div>
           <div className="flex flex-wrap gap-1.5 pt-0.5">
-            {["Go (Golang)", "TypeScript", "NestJS", "Bun / ElysiaJS", "Laravel", "PostgreSQL", "MongoDB", "Redis", "Socket.IO", "Docker"].map((stack) => (
+            {["TypeScript", "NestJS", "Node.js", "MongoDB", "PostgreSQL", "Redis", "Socket.IO", "Bun / ElysiaJS", "Laravel", "Docker", "Go"].map((stack) => (
               <span
                 key={stack}
                 className="px-2 py-0.5 bg-brand-50 border border-brand-200 text-[10px] sm:text-[11px] font-semibold text-brand-900"
