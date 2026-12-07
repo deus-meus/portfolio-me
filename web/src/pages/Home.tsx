@@ -69,7 +69,7 @@ export const HomePage: React.FC = () => {
         <CredentialsSection credentials={credentials} />
         <ApiPlayground />
       </main>
-      <Footer />
+      <Footer profile={profile} />
     </div>
   );
 };
